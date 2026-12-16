@@ -21,6 +21,7 @@ add_filter('template_include', function ($tpl) {
 }, 99);
 
 require __DIR__ . '/shop.php';
+require __DIR__ . '/favicon.php';
 
 // Amelia has no Malay translation: swap its labels to Bahasa Melayu on our page and the checkout.
 add_filter('gettext_wpamelia', function ($translation, $text) {
