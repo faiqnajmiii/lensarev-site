@@ -309,6 +309,7 @@ html{margin-top:0!important}
 <section class="hero" id="home">
   <div class="slides" id="slides">
     <img class="on" src="<?php echo esc_url($lr_base); ?>img/hero-merah.jpg" alt="Dua kereta sport merah memecut di litar waktu malam" data-cat="Event kereta" data-t="Club Parade" style="--op:60% 50%" fetchpriority="high">
+    <img src="<?php echo esc_url($lr_base); ?>img/hs-sanding.jpg" alt="Pengantin berbaju kuning di pelamin putih bawah candelier" data-cat="Wedding" data-t="Sanding baju kuning" style="--op:62% 45%" decoding="async">
     <img src="<?php echo esc_url($lr_base); ?>img/hs-idham.jpg" alt="Pengantin berpusing bawah pokok" data-cat="Wedding" data-t="Wedding tepi tasik" decoding="async">
     <img src="<?php echo esc_url($lr_base); ?>img/hs-jazz.jpg" alt="Pemandangan atas car meet di litar" data-cat="Event kereta" data-t="Jazz x City Meet" decoding="async">
     <img src="<?php echo esc_url($lr_base); ?>img/hs-wanie.jpg" alt="Keluarga tersenyum melihat pengantin" data-cat="Wedding" data-t="Nikah serba putih" style="--op:50% 35%" decoding="async">
@@ -467,8 +468,10 @@ document.addEventListener('visibilitychange',()=>{hero.classList.toggle('paused'
 dots.style.setProperty('--dur',DUR/1000+'s');go(0)})();
 const PR=[
  {t:'Resepsi malam bunga api',c:'wedding',y:2025,cv:0,ph:[['naim-bungaapi','Bunga api, detik paling manis malam tu'],['naim-tarik','Tarik tali dengan geng pengapit'],['naim-bunga','Baling bunga tangan'],['naim-cemburu','Pengapit buat-buat cemburu'],['naim-geng','Gelak sakan dengan kawan-kawan']]},
+ {t:'Sanding baju kuning',c:'wedding',y:2025,cv:0,ph:[['sanding-candelier','Jalan berdua ke pelamin, bawah candelier'],['sanding-kanopi','Pegang tangan bawah kanopi bunga'],['sanding-senyum','Ketawa berdua, candid'],['sanding-lambai','Pengantin perempuan lambai inai'],['sanding-pose','Pose belakang-belakang']]},
  {cl:'bezza',t:'Official Bezza Day 4.0',c:'kereta',y:2026,cv:0,ph:[['bezza-barisan','Barisan Bezza modified, langit biru'],['bezza-merah','Bezza merah masuk zon penilaian'],['bezza-jdm','Bezza hitam gaya JDM'],['bezza-trofi','Koleksi trofi depan kereta juara'],['bezza-pentas','Cabutan hadiah atas pentas']]},
  {t:'Wedding tepi tasik',c:'wedding',y:2026,cv:1,ph:[['idham-tasik','Pasangan berjalan tepi tasik'],['idham-pusing','Pusing bawah pokok'],['idham-jalan','Ketawa sambil berjalan, veil terbang'],['idham-depan','Fokus pengantin perempuan'],['idham-tunjuk','Candid pengantin lelaki']]},
+ {t:'Akad nikah serba putih',c:'wedding',y:2025,cv:0,ph:[['akad-cincin','Sarung cincin, senyum dua-dua'],['akad-pandang','Pegang tangan, pandang mata'],['akad-inai','Inai di dada suami'],['akad-doa','Doa bersama ibu'],['akad-gelang','Momen sarung gelang']]},
  {t:'Carsmix 2025',c:'kereta',y:2025,cv:0,ph:[['carsmix-bmw','Sedan wrap chrome ungu, rim mesh'],['carsmix-bezza','Sedan hitam stance, lantai basah'],['carsmix-barisan','Barisan kereta modified bawah bumbung solar'],['carsmix-civic','Hatchback build di booth garaj'],['carsmix-sonata','Sedan putih masuk ke venue']]},
  {t:'Graduasi bersama keluarga',c:'convo',y:2026,cv:0,ph:[['convo-family','Bersama keluarga'],['convo-lontar','Lontar topi'],['convo-tangga','Potret di tangga'],['convo-potret','Potret solo'],['convo-atas','Potret dari atas']]},
  {t:'Nikah & sesi outdoor serba hitam',c:'wedding',y:2025,cv:0,ph:[['aliff-bangku','Senyum berdua atas bangku'],['aliff-jambangan','Usik guna jambangan bunga'],['aliff-rumahkayu','Potret depan rumah kayu'],['aliff-usik','Sesi indoor, gurau senda'],['aliff-sawah','Potret solo tepi sawah']]},
