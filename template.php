@@ -270,7 +270,21 @@ footer .soc a:hover{color:var(--red2)}
 html{margin-top:0!important}
 .admin-bar header#top{top:32px}
 @media(max-width:782px){.admin-bar header#top{top:46px}}
-.amelia-box{background:#fff;color:#1a1a1a;border-radius:14px;padding:clamp(8px,2vw,20px);border:1px solid var(--line);min-height:420px}
+.amelia-box{background:var(--panel);border-radius:14px;padding:clamp(0px,1.5vw,16px);border:1px solid var(--line);min-height:420px}
+/* Amelia form: dark + red, overriding the inline colours its customizer would set */
+.amelia-box .am-fs__wrapper,.amelia-dark-pop{
+ --am-c-primary:#e3141f!important;--am-c-success:#2fbf71!important;--am-c-error:#ff5a63!important;--am-c-warning:#f0a020!important;
+ --am-c-main-bgr:#141416!important;--am-c-main-heading-text:#f3f1ed!important;--am-c-main-text:#d7d5d0!important;
+ --am-c-sb-bgr:#0a0a0b!important;--am-c-sb-text:#f3f1ed!important;
+ --am-c-inp-bgr:#0a0a0b!important;--am-c-inp-border:#34343a!important;--am-c-inp-text:#f3f1ed!important;--am-c-inp-placeholder:#8a8a92!important;
+ --am-c-drop-bgr:#1b1b1e!important;--am-c-drop-text:#f3f1ed!important;
+ --am-c-btn-prim:#e3141f!important;--am-c-btn-prim-text:#fff!important;--am-c-btn-sec:#2a2a2f!important;--am-c-btn-sec-text:#fff!important;
+ --am-c-skeleton-op20:rgba(243,241,237,.08)!important;--am-c-skeleton-op60:rgba(243,241,237,.2)!important;
+ --am-c-skeleton-sb-op20:rgba(243,241,237,.08)!important;--am-c-skeleton-sb-op60:rgba(243,241,237,.2)!important;
+ --am-font-family:Inter,system-ui,sans-serif!important;--am-mw-main:880px!important}
+.amelia-box .am-fs__wrapper{border:1px solid var(--line);box-shadow:none!important}
+.amelia-box .am-fs-sb{border-right:1px solid var(--line)}
+.amelia-box .am-fs__main{--am-c-scroll-op30:rgba(227,20,31,.35)!important;--am-c-scroll-op10:rgba(227,20,31,.1)!important}
 .book-note{display:flex;flex-wrap:wrap;gap:10px 24px;margin:18px 0;padding:0;list-style:none;color:var(--mute);font-size:14px}
 .book-note li::before{content:"✓ ";color:var(--red2);font-weight:700}
 .area .tripbox{margin-top:16px}

@@ -20,6 +20,14 @@ add_filter('template_include', function ($tpl) {
     return __DIR__ . '/template.php';
 }, 99);
 
+// Amelia has no Malay translation: swap its form labels to Bahasa Melayu on our page only.
+add_filter('gettext_wpamelia', function ($translation, $text) {
+    static $ms = null;
+    if (is_admin() || !did_action('wp') || !lensarev_is_landing()) return $translation;
+    if ($ms === null) $ms = require __DIR__ . '/amelia-ms.php';
+    return $ms[$text] ?? $translation;
+}, 10, 2);
+
 // Our page brings its own design: drop the theme's and block-library CSS on it.
 add_action('wp_enqueue_scripts', function () {
     if (!lensarev_is_landing()) return;
