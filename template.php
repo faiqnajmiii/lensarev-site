@@ -70,7 +70,8 @@ header.solid{background:rgba(10,10,11,.88);backdrop-filter:blur(10px);border-bot
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.6) 0%,rgba(10,10,11,.1) 30%,rgba(10,10,11,.35) 55%,var(--bg) 100%),linear-gradient(90deg,rgba(10,10,11,.85),rgba(10,10,11,.15) 65%),rgba(10,10,11,.18)}
 @media(max-width:560px){.hero::after{background:linear-gradient(180deg,rgba(10,10,11,.62) 0%,rgba(10,10,11,.62) 40%,rgba(10,10,11,.8) 72%,var(--bg) 100%)}}
 .hero .wrap{position:relative;z-index:1;width:100%}
-.hero h1{font-size:clamp(40px,7.2vw,92px);line-height:.98;text-transform:uppercase;max-width:12ch}
+.hero h1{font-size:clamp(36px,6.4vw,84px);line-height:.98;text-transform:uppercase;max-width:none}
+.hero h1 b,.hero h1 span{display:block;font-weight:inherit}
 .hero h1 span{color:var(--red)}
 .hero p{font-size:18px;max-width:46ch;color:#d9d7d2;margin:20px 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -316,8 +317,8 @@ html{margin-top:0!important}
     <img src="<?php echo esc_url($lr_base); ?>img/hs-raya.jpg" alt="Geng berbaju Melayu buat pose senyap" data-cat="Raya" data-t="Potret Raya geng" style="--op:50% 30%" decoding="async">
   </div>
   <div class="wrap">
-    <h1>Event kereta. Pre-convo. <span>Wedding.</span></h1>
-    <p>Fotografi sinematik untuk momen yang laju dan momen yang sekali seumur hidup. Cover Selangor &amp; Kuala Lumpur.</p>
+    <h1><b>Enjin meraung.</b> <b>Topi dilontar.</b> <span>Akad dilafaz.</span></h1>
+    <p>Dari ngauman ekzos di litar sampai air mata masa akad, kami bekukan setiap saat dengan rasa sinematik. Event kereta, pre-convo &amp; wedding sekitar Selangor &amp; KL.</p>
     <div class="herobar">
       <div class="cta">
         <a class="btn red" href="#tempah">Semak tarikh kosong</a>
