@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Lensa Rev Site
- * Description: Landing page Lensa Rev (portfolio, pakej, tempahan Amelia, kalkulator perjalanan). Pilih template "Lensa Rev (landing)" pada mana-mana page.
- * Version: 1.0.0
+ * Description: Landing page Lensa Rev (portfolio, pakej, tempahan Amelia) + checkout WooCommerce bertema Lensa Rev. Pilih template "Lensa Rev (landing)" pada mana-mana page.
+ * Version: 1.1.0
  * Author: Lensa Rev
  */
 if (!defined('ABSPATH')) exit;
@@ -20,10 +20,14 @@ add_filter('template_include', function ($tpl) {
     return __DIR__ . '/template.php';
 }, 99);
 
-// Amelia has no Malay translation: swap its form labels to Bahasa Melayu on our page only.
+require __DIR__ . '/shop.php';
+
+// Amelia has no Malay translation: swap its labels to Bahasa Melayu on our page and the checkout.
 add_filter('gettext_wpamelia', function ($translation, $text) {
     static $ms = null;
-    if (is_admin() || !did_action('wp') || !lensarev_is_landing()) return $translation;
+    $store = lensarev_is_store_api();
+    if (is_admin() && !$store) return $translation;
+    if (!$store && (!did_action('wp') || !(lensarev_is_landing() || lensarev_is_shop_page()))) return $translation;
     if ($ms === null) $ms = require __DIR__ . '/amelia-ms.php';
     return $ms[$text] ?? $translation;
 }, 10, 2);

@@ -212,4 +212,10 @@ return [
     'Pay now' => 'Bayar sekarang',
     'Number of people' => 'Bilangan orang',
     'Total Number of People:' => 'Jumlah orang:',
+    'Appointment Info' => 'Maklumat tempahan',
+    'Local Time' => 'Masa',
+    'Local Time:' => 'Masa:',
+    'Time:' => 'Masa:',
+    'service' => 'pakej',
+    'employee' => 'jurugambar',
 ];
