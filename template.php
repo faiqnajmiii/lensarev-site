@@ -261,6 +261,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red2)}
 
 footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+footer .soc{display:flex;flex-wrap:wrap;gap:10px 22px}
+footer .soc a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--red)}
+footer .soc a:hover{color:var(--red2)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* wordpress */
@@ -385,7 +388,7 @@ html{margin-top:0!important}
       <li>Lensa Rev WhatsApp untuk sahkan detail &amp; deposit</li>
     </ul>
     <div class="amelia-box"><?php echo do_shortcode('[ameliastepbooking]'); ?></div>
-    <p class="note">Shoot luar Selangor &amp; KL? Kira caj perjalanan kat <a href="#kawasan" style="color:var(--red2)">kalkulator bawah</a>.</p>
+    <p class="note">Shoot luar Selangor &amp; KL? Kira caj perjalanan kat <a href="#kawasan" style="color:var(--red2)">kalkulator bawah</a>. Nak tanya dulu? <a href="https://wa.me/60165561779?text=Hai%20Lensa%20Rev%2C%20saya%20nak%20tanya%20pasal%20photoshoot" target="_blank" rel="noopener" style="color:var(--red2)">WhatsApp 016-556 1779</a>.</p>
   </div>
 </section>
 
@@ -417,7 +420,7 @@ html{margin-top:0!important}
   <div class="wrap">
     <a class="logo" href="#home"><img src="<?php echo esc_url($lr_base); ?>img/logo.png" alt="Lensa Rev" style="height:30px"></a>
     <span>Event kereta · Pre-convo · Wedding — Selangor &amp; Kuala Lumpur</span>
-    <span>WhatsApp &amp; Instagram akan dimasukkan</span>
+    <span class="soc"><a href="https://wa.me/60165561779?text=Hai%20Lensa%20Rev%2C%20saya%20nak%20tanya%20pasal%20photoshoot" target="_blank" rel="noopener">WhatsApp 016-556 1779</a><a href="https://www.instagram.com/lensarev.co/" target="_blank" rel="noopener">Instagram @lensarev.co</a></span>
   </div>
 </footer>
 
