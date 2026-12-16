@@ -28,5 +28,10 @@ add_action('wp_enqueue_scripts', function () {
         $src = wp_styles()->registered[$h]->src ?? '';
         foreach ($theme as $t) if ($src && strpos($src, $t) === 0) wp_dequeue_style($h);
     }
+    foreach (wp_styles()->queue as $h) {
+        if (strpos($h, 'woocommerce') === 0 || strpos($h, 'wc-blocks') === 0) wp_dequeue_style($h);
+    }
     foreach (['wp-block-library', 'wp-block-library-theme', 'global-styles', 'classic-theme-styles'] as $h) wp_dequeue_style($h);
+    // The theme's local @font-face rules reuse our font names (Inter, Archivo) without the width axis.
+    remove_action('wp_head', 'wp_print_font_faces', 50);
 }, 999);
