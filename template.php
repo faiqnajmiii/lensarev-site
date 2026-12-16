@@ -379,13 +379,13 @@ html{margin-top:0!important}
     <div class="head">
       <div>
         <h2>Tempah tarikh shoot</h2>
-        <p class="lede">Pilih pakej, klik tarikh yang kosong, isi maklumat dan bayar depo RM150 untuk kunci tarikh. Ambil tempahan setiap hari.</p>
+        <p class="lede">Pilih pakej, klik tarikh yang kosong, isi maklumat dan bayar depo untuk kunci tarikh. Ambil tempahan setiap hari.</p>
       </div>
     </div>
     <ul class="book-note">
       <li>Pilih pakej &amp; tarikh yang kosong</li>
       <li>Slot yang dah diambil auto tutup</li>
-      <li>Depo RM150 online (FPX / DuitNow) untuk kunci tarikh</li>
+      <li>Depo online (FPX / DuitNow) untuk kunci tarikh: RM150, Full Event Kereta RM500</li>
       <li>Lensa Rev WhatsApp untuk sahkan detail shoot</li>
     </ul>
     <div class="amelia-box"><?php echo do_shortcode('[ameliastepbooking]'); ?></div>
