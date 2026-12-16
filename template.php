@@ -270,21 +270,14 @@ footer .soc a:hover{color:var(--red2)}
 html{margin-top:0!important}
 .admin-bar header#top{top:32px}
 @media(max-width:782px){.admin-bar header#top{top:46px}}
-.amelia-box{background:var(--panel);border-radius:14px;padding:clamp(0px,1.5vw,16px);border:1px solid var(--line);min-height:420px}
-/* Amelia form: dark + red, overriding the inline colours its customizer would set */
-.amelia-box .am-fs__wrapper,.amelia-dark-pop{
- --am-c-primary:#e3141f!important;--am-c-success:#2fbf71!important;--am-c-error:#ff5a63!important;--am-c-warning:#f0a020!important;
- --am-c-main-bgr:#141416!important;--am-c-main-heading-text:#f3f1ed!important;--am-c-main-text:#d7d5d0!important;
- --am-c-sb-bgr:#0a0a0b!important;--am-c-sb-text:#f3f1ed!important;
- --am-c-inp-bgr:#0a0a0b!important;--am-c-inp-border:#34343a!important;--am-c-inp-text:#f3f1ed!important;--am-c-inp-placeholder:#8a8a92!important;
- --am-c-drop-bgr:#1b1b1e!important;--am-c-drop-text:#f3f1ed!important;
- --am-c-btn-prim:#e3141f!important;--am-c-btn-prim-text:#fff!important;--am-c-btn-sec:#2a2a2f!important;--am-c-btn-sec-text:#fff!important;
- --am-c-skeleton-op20:rgba(243,241,237,.08)!important;--am-c-skeleton-op60:rgba(243,241,237,.2)!important;
- --am-c-skeleton-sb-op20:rgba(243,241,237,.08)!important;--am-c-skeleton-sb-op60:rgba(243,241,237,.2)!important;
- --am-font-family:Inter,system-ui,sans-serif!important;--am-mw-main:880px!important}
-.amelia-box .am-fs__wrapper{border:1px solid var(--line);box-shadow:none!important}
+.amelia-box{min-height:420px}
+/* Amelia form: dark + red. Amelia sets these colours inline on many elements; !important wins over inline. */
+.amelia-box,.amelia-box *,.el-popper,.el-popper *{--am-c-primary:#e3141f!important;--am-c-primary-op10:rgba(227,20,31,.14)!important;--am-c-success:#2fbf71!important;--am-c-success-op10:rgba(47,191,113,.12)!important;--am-c-success-op20:rgba(47,191,113,.2)!important;--am-c-error:#ff5a63!important;--am-c-warning:#f0a020!important;--am-c-main-bgr:#141416!important;--am-c-main-heading-text:#f3f1ed!important;--am-c-main-heading-text-op15:rgba(243,241,237,.1)!important;--am-c-main-text:#d7d5d0!important;--am-c-main-text-op15:rgba(243,241,237,.1)!important;--am-c-sb-bgr:#0a0a0b!important;--am-c-sb-text:#f3f1ed!important;--am-c-sb-text-op5:rgba(243,241,237,.05)!important;--am-c-sb-text-op10:rgba(243,241,237,.1)!important;--am-c-sb-text-op60:rgba(243,241,237,.6)!important;--am-c-inp-bgr:#0a0a0b!important;--am-c-inp-border:#34343a!important;--am-c-inp-text:#f3f1ed!important;--am-c-inp-placeholder:#8a8a92!important;--am-c-drop-bgr:#1b1b1e!important;--am-c-drop-text:#f3f1ed!important;--am-c-select-bgr:#0a0a0b!important;--am-c-select-border:#34343a!important;--am-c-select-placeholder:#8a8a92!important;--am-c-select-shadow:transparent!important;--am-c-select-text:#f3f1ed!important;--am-c-select-text-op03:rgba(243,241,237,.03)!important;--am-c-select-text-op06:rgba(243,241,237,.06)!important;--am-c-select-text-op40:rgba(243,241,237,.4)!important;--am-c-select-text-op50:rgba(243,241,237,.5)!important;--am-c-select-text-op60:rgba(243,241,237,.6)!important;--am-c-option-bgr:#1b1b1e!important;--am-c-option-border:#1b1b1e!important;--am-c-option-hover:rgba(243,241,237,.08)!important;--am-c-option-selected:#ff3b44!important;--am-c-option-selected-op10:rgba(227,20,31,.16)!important;--am-c-option-text:#f3f1ed!important;--am-c-option-text-op15:rgba(243,241,237,.15)!important;--am-c-option-text-op50:rgba(243,241,237,.5)!important;--am-c-option-text-op65:rgba(243,241,237,.65)!important;--am-c-option-img-bgr:#e3141f!important;--am-c-option-img-text:#fff!important;--am-c-cal-selected:#e3141f!important;--am-c-cal-selected-op80:rgba(227,20,31,.8)!important;--am-c-cal-selected-text:#fff!important;--am-c-cal-disabled:rgba(243,241,237,.02)!important;--am-c-cal-disabled-op10:rgba(243,241,237,.05)!important;--am-c-cal-disabled-op60:rgba(243,241,237,.25)!important;--am-c-cal-disabled-text:#55555c!important;--am-c-cal-waiting:rgba(243,241,237,.04)!important;--am-c-cal-waiting-op40:rgba(243,241,237,.4)!important;--am-c-cal-waiting-text:#d7d5d0!important;--am-c-advsc-bgr-op10:rgba(243,241,237,.08)!important;--am-c-advsc-switch-active-bgr:#2a2a2f!important;--am-c-advsc-switch-bgr:rgba(243,241,237,.06)!important;--am-c-ps-text:#d7d5d0!important;--am-c-ps-text-op06:rgba(243,241,237,.06)!important;--am-c-ps-text-op20:rgba(243,241,237,.2)!important;--am-c-ps-text-op60:rgba(243,241,237,.6)!important;--am-c-spb-bgr:#1b1b1e!important;--am-c-spb-text:#f3f1ed!important;--am-c-spb-text-op10:rgba(243,241,237,.1)!important;--am-c-skeleton-op20:rgba(243,241,237,.08)!important;--am-c-skeleton-op60:rgba(243,241,237,.2)!important;--am-c-skeleton-sb-op20:rgba(243,241,237,.08)!important;--am-c-skeleton-sb-op60:rgba(243,241,237,.2)!important;--am-c-btn-prim:#e3141f!important;--am-c-btn-prim-text:#fff!important;--am-c-btn-sec:#2a2a2f!important;--am-c-btn-sec-text:#fff!important;--am-c-cal-init:#e3141f!important;--am-c-cal-init-text:#ff6b72!important;--am-c-cal-init-op10:rgba(227,20,31,0.1)!important;--am-c-cal-init-op20:rgba(227,20,31,0.18)!important;--am-c-cal-init-op30:rgba(227,20,31,0.3)!important;--am-c-cal-init-op60:rgba(227,20,31,0.6)!important;--am-c-cal-init-op80:rgba(227,20,31,0.8)!important;--am-c-cal-low:#e3141f!important;--am-c-cal-low-text:#ff6b72!important;--am-c-cal-low-op10:rgba(227,20,31,0.1)!important;--am-c-cal-low-op20:rgba(227,20,31,0.18)!important;--am-c-cal-low-op30:rgba(227,20,31,0.3)!important;--am-c-cal-low-op60:rgba(227,20,31,0.6)!important;--am-c-cal-low-op80:rgba(227,20,31,0.8)!important;--am-c-cal-high:#e3141f!important;--am-c-cal-high-text:#ff6b72!important;--am-c-cal-high-op10:rgba(227,20,31,0.1)!important;--am-c-cal-high-op20:rgba(227,20,31,0.18)!important;--am-c-cal-high-op30:rgba(227,20,31,0.3)!important;--am-c-cal-high-op60:rgba(227,20,31,0.6)!important;--am-c-cal-high-op80:rgba(227,20,31,0.8)!important}
+.amelia-box .am-fs__wrapper{--am-font-family:Inter,system-ui,sans-serif!important;--am-mw-main:880px!important;border:1px solid var(--line);box-shadow:none!important}
+.amelia-box .am-fs__main,.amelia-box .am-fs__ps{--am-c-scroll-op30:rgba(227,20,31,.35)!important;--am-c-scroll-op10:rgba(227,20,31,.1)!important}
+.amelia-box .am-button{--am-c-btn-first:#e3141f!important;--am-c-btn-first-op20:rgba(227,20,31,.15)!important;--am-c-btn-first-op30:rgba(227,20,31,.3)!important;--am-c-btn-first-op80:rgba(227,20,31,.8)!important;--am-c-btn-second:#fff!important}
+.amelia-box .am-button--secondary{--am-c-btn-first:#3a3a40!important;--am-c-btn-first-op20:rgba(243,241,237,.08)!important;--am-c-btn-first-op30:rgba(243,241,237,.2)!important;--am-c-btn-first-op80:rgba(243,241,237,.5)!important}
 .amelia-box .am-fs-sb{border-right:1px solid var(--line)}
-.amelia-box .am-fs__main{--am-c-scroll-op30:rgba(227,20,31,.35)!important;--am-c-scroll-op10:rgba(227,20,31,.1)!important}
 .book-note{display:flex;flex-wrap:wrap;gap:10px 24px;margin:18px 0;padding:0;list-style:none;color:var(--mute);font-size:14px}
 .book-note li::before{content:"✓ ";color:var(--red2);font-weight:700}
 .area .tripbox{margin-top:16px}
@@ -552,6 +545,19 @@ $('#fKm').addEventListener('input',drawCalc);
 $('#kmq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#fKm').value=b.dataset.km;drawCalc()});
 drawCalc();
 }
+</script>
+<script>
+/* Amelia has no Malay locale: rename month and day names inside its form. */
+(()=>{const M={January:'Januari',February:'Februari',March:'Mac',May:'Mei',June:'Jun',July:'Julai',August:'Ogos',October:'Oktober',December:'Disember',
+Monday:'Isnin',Tuesday:'Selasa',Wednesday:'Rabu',Thursday:'Khamis',Friday:'Jumaat',Saturday:'Sabtu',Sunday:'Ahad'},
+D={Mon:'Isn',Tue:'Sel',Wed:'Rab',Thu:'Kha',Fri:'Jum',Sat:'Sab',Sun:'Ahd'},
+re=new RegExp('\\b('+Object.keys(M).join('|')+')\\b','g'),
+fix=n=>{const s=n.nodeValue,tr=s.trim();const o=D[tr]?s.replace(tr,D[tr]):s.replace(re,m=>M[m]);if(o!==s)n.nodeValue=o},
+walk=r=>{if(r.nodeType===3)return fix(r);const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())fix(n)},
+inScope=n=>{const e=n.nodeType===1?n:n.parentElement;return e&&e.closest('.amelia-box,.el-popper')};
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){if(inScope(m.target))fix(m.target)}else for(const n of m.addedNodes)if(inScope(n))walk(n)}})
+.observe(document.body,{childList:true,subtree:true,characterData:true});
+document.querySelectorAll('.amelia-box').forEach(walk);})();
 </script>
 <?php wp_footer(); ?>
 </body>
