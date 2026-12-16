@@ -253,7 +253,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red2)}
 .area .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 @media(max-width:800px){.area .wrap{grid-template-columns:1fr}}
 .zones{display:grid;gap:12px}
-.zones>div:not(.trip){display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border-radius:10px;background:rgba(20,20,22,.85);border:1px solid var(--line)}
+.zones div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border-radius:10px;background:rgba(20,20,22,.85);border:1px solid var(--line)}
 .zones strong{font-family:var(--hd);font-stretch:125%;font-size:22px;font-weight:800}
 .zones span{color:var(--mute);font-size:14px;text-align:right}
 .zones .on{border-color:var(--red)}
@@ -278,6 +278,12 @@ html{margin-top:0!important}
 .amelia-box .am-button{--am-c-btn-first:#e3141f!important;--am-c-btn-first-op20:rgba(227,20,31,.15)!important;--am-c-btn-first-op30:rgba(227,20,31,.3)!important;--am-c-btn-first-op80:rgba(227,20,31,.8)!important;--am-c-btn-second:#fff!important}
 .amelia-box .am-button--secondary{--am-c-btn-first:#3a3a40!important;--am-c-btn-first-op20:rgba(243,241,237,.08)!important;--am-c-btn-first-op30:rgba(243,241,237,.2)!important;--am-c-btn-first-op80:rgba(243,241,237,.5)!important}
 .amelia-box .am-fs-sb{border-right:1px solid var(--line)}
+.amelia-box,.amelia-box *,.el-popper,.el-popper *{--am-c-pay-text:#d7d5d0!important;--am-c-pay-primary:#e3141f!important;--am-c-pay-success:#2fbf71!important;--am-c-pay-border:#34343a!important;--am-c-pay-text-op03:rgba(243,241,237,.03)!important;--am-c-pay-text-op05:rgba(243,241,237,.05)!important;--am-c-pay-text-op20:rgba(243,241,237,.20)!important;--am-c-pay-text-op30:rgba(243,241,237,.30)!important;--am-c-pay-text-op60:rgba(243,241,237,.60)!important;--am-c-pay-text-op70:rgba(243,241,237,.70)!important;--am-c-extras-text:#d7d5d0!important;--am-c-extras-text-op80:rgba(243,241,237,.8)!important;--am-c-ext-text-op60:rgba(243,241,237,.6)!important;--am-c-extras-price:#ff3b44!important;--am-c-extras-price-op10:rgba(227,20,31,.14)!important;--am-c-extras-primary:#e3141f!important;--am-c-checkbox-bgr:#0a0a0b!important;--am-c-checkbox-bgr-checked:#e3141f!important;--am-c-checkbox-border:#4a4a52!important;--am-c-checkbox-border-focused:#e3141f!important;--am-c-checkbox-border-disabled:#2a2a2e!important;--am-c-checkbox-text:#d7d5d0!important;--am-c-checkbox-text-op60:rgba(243,241,237,.6)!important;--am-c-checkbox-inp-text:#d7d5d0!important;--am-c-checkbox-label-disabled:rgba(243,241,237,.35)!important;--am-c-checkbox-btn-op60:rgba(227,20,31,.6)!important;--am-c-checkbox-btn-op80:rgba(227,20,31,.8)!important;--am-c-checkbox-btn-dsb-op60:rgba(243,241,237,.2)!important;--am-c-radio-bgr:#0a0a0b!important;--am-c-radio-border:#4a4a52!important;--am-c-radio-text:#d7d5d0!important;--am-c-radio-label:#d7d5d0!important;--am-c-radio-inp-text:#d7d5d0!important;--am-c-radio-hover-bgr:rgba(227,20,31,.1)!important;--am-c-inp-number-bgr:#0a0a0b!important;--am-c-inp-number-border:#34343a!important;--am-c-inp-number-text:#f3f1ed!important;--am-c-inp-number-placeholder:rgba(243,241,237,.4)!important;--am-c-collapse-border:#34343a!important;--am-c-collapse-text:#d7d5d0!important;--am-c-collapse-text-op10:rgba(243,241,237,.1)!important;--am-c-collapse-text-op80:rgba(243,241,237,.8)!important;--am-c-coupon-primary:#e3141f!important;--am-c-coupon-primary-op10:rgba(227,20,31,.12)!important;--am-c-coupon-primary-op40:rgba(227,20,31,.4)!important;--am-c-congrats-heading-text:#f3f1ed!important;--am-c-congrats-heading-text-op40:rgba(243,241,237,.4)!important;--am-c-congrats-primary:#e3141f!important;--am-c-congrats-text:#d7d5d0!important;--am-c-congrats-text-op30:rgba(243,241,237,.3)!important;--am-c-congrats-text-op40:rgba(243,241,237,.4)!important;--am-c-ss-item-name:#f3f1ed!important;--am-c-ss-item-price:#ff3b44!important;--am-c-phone-bgr:#0a0a0b!important;--am-c-phone-border:#34343a!important;--am-c-phone-text:#f3f1ed!important;--am-c-phone-input:#f3f1ed!important;--am-c-phone-hover:#1b1b1e!important;--am-c-phone-primary:#e3141f!important;--am-c-ph-inp-bgr:#0a0a0b!important;--am-c-ph-inp-border:#34343a!important;--am-c-ph-inp-text:#f3f1ed!important;--am-c-ph-inp-placeholder:rgba(243,241,237,.4)!important;--am-c-alert-text:#f3f1ed!important}
+.amelia-box .am-fs__payments .am-amount,.amelia-box [class*="payments"] .am-amount{color:#f3f1ed!important}
+.amelia-box [class*="deposit"] .am-amount,.amelia-box [class*="payments-app-info-deposit"] span:last-child{color:#ff3b44!important}
+.amelia-box [class*="payments"] p,.amelia-box [class*="payments"] span:not(.am-amount),.amelia-box [class*="payments"] li{color:#d7d5d0}
+.amelia-box [class*="payments"] [class*="heading"],.amelia-box [class*="payments"] [class*="title"]{color:#f3f1ed!important}
+.amelia-box [class*="payments-service"],.amelia-box [class*="payments-app-info"]{border-color:rgba(243,241,237,.12)!important}
 .book-note{display:flex;flex-wrap:wrap;gap:10px 24px;margin:18px 0;padding:0;list-style:none;color:var(--mute);font-size:14px}
 .book-note li::before{content:"✓ ";color:var(--red2);font-weight:700}
 .area .tripbox{margin-top:16px}
@@ -374,7 +380,7 @@ html{margin-top:0!important}
     <div class="head">
       <div>
         <h2>Servis &amp; pakej</h2>
-        <p class="lede">Harga pakej tetap, tak ada caj tersembunyi. Semua pakej dapat unlimited photos, semua gambar full edited. Luar Selangor &amp; KL, tambah RM0.90 per km (sehala).</p>
+        <p class="lede">Harga pakej tetap, tak ada caj tersembunyi. Semua pakej dapat unlimited photos, semua gambar full edited. Luar Selangor &amp; KL, tambah RM100.</p>
       </div>
     </div>
     <div class="cards" id="cards"></div>
@@ -396,7 +402,7 @@ html{margin-top:0!important}
       <li>Lensa Rev WhatsApp untuk sahkan detail shoot</li>
     </ul>
     <div class="amelia-box"><?php echo do_shortcode('[ameliastepbooking]'); ?></div>
-    <p class="note">Shoot luar Selangor &amp; KL? Kira caj perjalanan kat <a href="#kawasan" style="color:var(--red2)">kalkulator bawah</a>. Nak tanya dulu? <a href="https://wa.me/60165561779?text=Hai%20Lensa%20Rev%2C%20saya%20nak%20tanya%20pasal%20photoshoot" target="_blank" rel="noopener" style="color:var(--red2)">WhatsApp 016-556 1779</a>.</p>
+    <p class="note">Shoot luar Selangor &amp; KL? Tick tambahan <b>"Shoot luar Selangor &amp; KL"</b> (+RM100) dalam borang. Nak tanya dulu? <a href="https://wa.me/60165561779?text=Hai%20Lensa%20Rev%2C%20saya%20nak%20tanya%20pasal%20photoshoot" target="_blank" rel="noopener" style="color:var(--red2)">WhatsApp 016-556 1779</a>.</p>
   </div>
 </section>
 
@@ -405,21 +411,12 @@ html{margin-top:0!important}
   <div class="wrap">
     <div>
       <h2>Kawasan liputan</h2>
-      <p class="lede">Base kat Lembah Klang. Harga pakej dah termasuk kos perjalanan dalam Selangor &amp; KL. Negeri lain pun boleh, caj ikut jarak.</p>
+      <p class="lede">Base kat Lembah Klang. Harga pakej dah termasuk kos perjalanan dalam Selangor &amp; KL. Negeri lain pun boleh, tambah RM100 je.</p>
     </div>
     <div class="zones">
       <div class="on"><strong>Kuala Lumpur</strong><span>Tiada caj tambahan</span></div>
       <div class="on"><strong>Selangor</strong><span>Tiada caj tambahan</span></div>
-      <div><strong>Negeri lain</strong><span>Boleh, tambah caj perjalanan RM0.90 per km (sehala)</span></div>
-      <div class="trip tripbox" id="tripCalc">
-        <h3>Kalkulator caj perjalanan</h3>
-        <p class="warn">Luar Selangor &amp; KL: RM0.90 per km, kira <b>sehala</b> dari Lembah Klang.</p>
-        <label>Pakej<select id="cPkg"></select></label>
-        <label>Jarak sehala ke venue (km)<input id="fKm" type="number" inputmode="numeric" min="0" max="2000" step="1" placeholder="Contoh: 205"></label>
-        <div class="kmq" id="kmq" aria-label="Anggaran jarak dari KL"></div>
-        <div class="calc" id="calc" aria-live="polite"></div>
-        <p class="note">Jarak bandar tu anggaran je. Semak jarak sebenar kat Google Maps, jumlah akhir kita sahkan lepas tempahan.</p>
-      </div>
+      <div><strong>Negeri lain</strong><span>Boleh, tambah RM100 (caj tetap)</span></div>
     </div>
   </div>
 </section>
@@ -451,9 +448,7 @@ const svcOf=id=>S.find(x=>x.id===id);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rm=n=>'RM'+n.toLocaleString('en-MY',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});
-const PERKM=0.9,TOWNS=[['Seremban',70],['Melaka',150],['Ipoh',205],['Kuantan',250],['Johor Bahru',330],['Pulau Pinang',355]];
 const IMG=<?php echo wp_json_encode($lr_base.'img/'); ?>;
-const trip=()=>{const km=Math.round(Number($('#fKm').value));return km>0&&km<=2000?{km,c:Math.round(km*PERKM*100)/100}:{km:0,c:0}};
 
 /* header */
 const hd=$('#top');
@@ -531,19 +526,8 @@ lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showLb(li-1);if(e.key==
 
 /* services */
 $('#cards').innerHTML=S.map(s=>`<article class="card${s.hot?' hot':''}">${s.hot?`<span class="badge">${s.hot}</span>`:''}<span class="grp">${s.g}</span><h3>${esc(s.n)}</h3><p class="price">${rm(s.p)}</p><p class="slot"><span>Slot</span><b>${s.slot}</b></p><ul>${s.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${s.add?`<p class="add">${s.add[0]} <span>·</span> ${s.add[1]}</p>`:''}<p class="inc">*${esc(s.inc)}</p><a class="btn${s.hot?' red':''}" href="#tempah" data-svc="${s.id}" aria-label="Tempah ${esc(s.n)}">Tempah pakej ni →</a></article>`).join('')+`<article class="card custom"><span class="grp">Pakej custom</span><h3>Tak jumpa yang ngam?</h3><p>Nak gabung tunang + nikah, event dua hari atau tambah shooter? Tempah tarikh dulu, tulis apa kau nak dalam nota. Kita susun pakej ikut bajet kau.</p><a class="btn" href="#tempah">Semak tarikh kosong →</a></article>`;
-$('#cards').addEventListener('click',e=>{const a=e.target.closest('[data-svc]');if(a){$('#cPkg').value=a.dataset.svc;drawCalc()}});
 
-/* travel calculator */
-$('#cPkg').innerHTML=S.map(s=>`<option value="${s.id}">${esc(s.n)} · ${rm(s.p)}</option>`).join('');
-function drawCalc(){
-  const t=trip(),s=svcOf($('#cPkg').value);
-  $('#kmq').innerHTML=TOWNS.map(([n,k])=>`<button type="button" data-km="${k}" aria-pressed="${t.km===k}">${n} ~${k} km</button>`).join('');
-  $('#calc').innerHTML=t.km?`<div><span>${esc(s.n)}</span><b>${rm(s.p)}</b></div><div><span>Perjalanan ${t.km} km × RM0.90</span><b>${rm(t.c)}</b></div><div class="tot"><span>Jumlah anggaran</span><b>${rm(s.p+t.c)}</b></div>`:`<p class="hint" style="margin:0">Masukkan jarak atau pilih bandar terdekat untuk tengok jumlah.</p>`;
-}
-$('#cPkg').addEventListener('change',drawCalc);
-$('#fKm').addEventListener('input',drawCalc);
-$('#kmq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#fKm').value=b.dataset.km;drawCalc()});
-drawCalc();
+
 }
 </script>
 <script>
