@@ -481,7 +481,7 @@ const PR=[
  {t:'Nikah serba putih',c:'wedding',y:2025,cv:0,ph:[['wanie-reaksi','Reaksi keluarga, candid'],['wanie-tingkap','Pengantin di jendela rumah kayu'],['wanie-rumput','Pelukan atas rumput'],['wanie-sahabat','Pengantin bersama sahabat'],['wanie-cincin','Inai & cincin']]},
  {t:'Resepsi & sesi outdoor',c:'wedding',y:2024,cv:0,ph:[['ainin-pelamin','Pasangan di pelamin'],['ainin-kasut','Detik kecil sebelum naik pelamin'],['ainin-tasik','Saling pandang tepi tasik'],['ainin-peluk','Pelukan penuh emosi'],['ainin-taman','Outdoor di taman tasik']]},
  {t:'Sidang media event kereta',c:'kereta',y:2026,cv:0,ph:[['sidang-skrin','Ucapan depan skrin event'],['sidang-media','Ucapan penaja utama'],['sidang-panel','Panel menjawab soalan'],['sidang-meja','Meja panel'],['sidang-dewan','Suasana dewan']]},
- {t:'Nikah, sesi indoor',c:'wedding',y:2024,cv:0,ph:[['yana-potret','Potret pengantin perempuan'],['yana-senyum','Senyum bersama bunga'],['yana-henna','Tunjuk inai'],['yana-bunga','Detail bunga tangan'],['yana-inai','Inai di jari']]},
+ {t:'Nikah, sesi indoor',c:'wedding',y:2024,cv:0,ph:[['yana-candid','Momen candid sambil pegang bunga'],['yana-senyum','Senyum bersama bunga'],['yana-henna','Tunjuk inai'],['yana-bunga','Detail bunga tangan'],['yana-inai','Inai di jari']]},
  {t:'Pengantin, sesi outdoor',c:'wedding',y:2026,cv:0,ph:[['wedding-angkat','Momen pengantin'],['wedding-tawa','Senyum yang tak dibuat-buat'],['wedding-lebar','Sesi outdoor'],['wedding-tangga','Di tangga rumah tradisional'],['wedding-senyum','Candid pengantin perempuan']]},
  {t:'Hari konvokesyen',c:'convo',y:2024,cv:0,ph:[['anas-peluk','Pelukan lepas majlis'],['anas-keluarga','Bersama mak ayah']]}
 ];
