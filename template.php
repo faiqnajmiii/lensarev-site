@@ -1,0 +1,540 @@
+<?php
+/* Template Name: Lensa Rev (landing) */
+if (!defined('ABSPATH')) exit;
+$lr_base = plugin_dir_url(__FILE__);
+?>
+<!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--panel:#141416;--line:#26262a;--ink:#f3f1ed;--mute:#a4a4aa;--red:#e3141f;--red2:#ff3b44;--hd:Archivo,'Arial Black',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--hd);font-weight:800;font-stretch:125%;line-height:1.04;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.6vw,52px)}
+h3{font-size:24px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:96px 0}
+.lede{color:var(--mute);max-width:60ch;margin:14px 0 0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--line);background:transparent;text-decoration:none;font-weight:600}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:var(--red2)}
+.btn:not(.red):hover{border-color:var(--ink)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s}
+header.solid{background:rgba(10,10,11,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo img{height:36px;width:auto}
+@media(max-width:480px){.logo img{height:24px}}
+.nav nav{display:flex;gap:26px;margin-left:auto}
+.nav nav a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}
+.nav nav a:hover{color:var(--ink)}
+.nav .btn{min-height:42px;padding:0 18px;white-space:nowrap}
+@media(max-width:480px){.nav .btn{padding:0 14px;font-size:14px}}
+@media(max-width:760px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 64px;overflow:hidden}
+@media(max-width:560px){.hero{padding:104px 0 48px}}
+.slides{position:absolute;inset:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);opacity:0;transition:opacity 1.4s ease}
+.slides img.on{opacity:1;animation:zoom 6.5s ease-out both}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.herobar{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap}
+.sctl{display:flex;flex-direction:column;align-items:flex-end;gap:10px;min-width:220px}
+.sctl .cap{font-size:13px;color:#d9d7d2;letter-spacing:.02em;white-space:nowrap}
+.sctl .cap b{color:var(--red);font-weight:600;margin-right:8px}
+.sdots{display:flex;gap:6px}
+.sdots button{width:38px;height:22px;padding:0;background:none;border:0;cursor:pointer;position:relative}
+.sdots button::before,.sdots button::after{content:"";position:absolute;left:0;top:10px;height:2px;border-radius:2px}
+.sdots button::before{right:0;background:rgba(255,255,255,.28)}
+.sdots button::after{width:0;background:#fff}
+.sdots button.done::after{width:100%;background:rgba(255,255,255,.6)}
+.sdots button.on::after{background:var(--red);animation:fill var(--dur,6s) linear forwards}
+.sdots button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.hero.paused .sdots button.on::after{animation-play-state:paused}
+@keyframes fill{from{width:0}to{width:100%}}
+@media(max-width:560px){.sctl{align-items:flex-start;min-width:0}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.6) 0%,rgba(10,10,11,.1) 30%,rgba(10,10,11,.35) 55%,var(--bg) 100%),linear-gradient(90deg,rgba(10,10,11,.85),rgba(10,10,11,.15) 65%),rgba(10,10,11,.18)}
+@media(max-width:560px){.hero::after{background:linear-gradient(180deg,rgba(10,10,11,.62) 0%,rgba(10,10,11,.62) 40%,rgba(10,10,11,.8) 72%,var(--bg) 100%)}}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero h1{font-size:clamp(40px,7.2vw,92px);line-height:.98;text-transform:uppercase;max-width:12ch}
+.hero h1 span{color:var(--red)}
+.hero p{font-size:18px;max-width:46ch;color:#d9d7d2;margin:20px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.rates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;border-top:1px solid rgba(255,255,255,.18)}
+.rates div{padding:16px 16px 0 0}
+.rates small{display:block;color:var(--mute);font-size:14px}
+.rates strong{font-family:var(--hd);font-stretch:125%;font-size:clamp(22px,2.8vw,32px);font-weight:800}
+.rates strong i{font-style:normal;font-size:.55em;color:var(--mute);margin-right:4px}
+@media(max-width:860px){.rates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rates{grid-template-columns:1fr}.rates div{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}}
+
+/* portfolio */
+.klien{padding:64px 0 0}
+.khead{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:28px}
+.khead h2{font-size:clamp(26px,3.2vw,36px)}
+.khead h2 sup{font-family:Inter,sans-serif;font-stretch:100%;font-size:13px;font-weight:600;color:var(--red);vertical-align:top;margin-left:6px;letter-spacing:.04em}
+.khead .lede{margin:0;max-width:44ch}
+.logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.logos li{background:var(--bg);display:grid;place-items:center;height:168px;padding:26px 22px;position:relative;transition:background .3s}
+.logos li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transition:transform .35s}
+.logos img{width:100%;height:100%;max-width:220px;object-fit:contain;transition:transform .35s}
+.logos li:hover{background:var(--panel)}
+.logos li:hover::after{transform:scaleX(1)}
+.logos li:hover img{transform:scale(1.05)}
+.logos .lg{all:unset;box-sizing:border-box;position:absolute;inset:0;display:grid;place-items:center;padding:26px 22px;cursor:pointer}
+.logos .lg:focus-visible{outline:2px solid var(--red2);outline-offset:-4px}
+.logos .tag{position:absolute;top:12px;right:12px;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--red2);background:rgba(227,20,31,.1);border:1px solid rgba(227,20,31,.35);padding:4px 9px;border-radius:999px;transition:.3s}
+.logos li:hover .tag,.logos .lg:focus-visible .tag{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:900px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))}.logos li:last-child{grid-column:1/-1}.logos li{height:140px;padding:22px 18px}.logos .lg{padding:22px 18px}.logos .tag{top:8px;right:8px;font-size:10px;padding:3px 8px}}
+.pf{padding-bottom:110px}
+.pfhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:34px}
+.pfhead .lede{margin:0;justify-self:end;max-width:44ch}
+@media(max-width:760px){.pfhead{grid-template-columns:1fr}.pfhead .lede{justify-self:start}}
+.tabs{display:flex;gap:30px;border-bottom:1px solid var(--line);margin-bottom:28px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 0 14px;min-height:44px;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs button sup{font-size:11px;margin-left:4px;color:#6d6d74;font-weight:600}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+.tabs button[aria-selected=true] sup{color:var(--red2)}
+.clbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:-8px 0 22px;padding:14px 18px;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:12px;background:var(--panel)}
+.clbar p{margin:0;color:var(--mute);font-size:15px}.clbar b{color:var(--ink)}
+.clbar button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:40px;font-weight:600;font-size:14px}
+.clbar button:hover{border-color:var(--red)}
+.more{display:flex;justify-content:center;margin-top:34px}
+.clbar[hidden],.more[hidden]{display:none}
+.more button{display:inline-flex;align-items:center;gap:12px;background:none;border:1px solid #3a3a40;color:var(--ink);border-radius:999px;padding:15px 28px;min-height:52px;font-weight:600;font-size:15px;transition:border-color .3s,background .3s}
+.more button:hover{border-color:var(--red);background:rgba(227,20,31,.08)}
+.more button span{color:var(--mute);font-weight:500}
+.more button i{font-style:normal;color:var(--red2);transition:transform .3s}
+.more button[aria-expanded=true] i{transform:rotate(180deg)}
+.tile.in{animation:tileIn .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes tileIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tile.in{animation:none}}
+.proj{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(170px,17vw,215px);gap:14px}
+.tile{position:relative;overflow:hidden;background:var(--panel);cursor:pointer;border:0;padding:0;text-align:left;grid-row:span 2;isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .6s;filter:brightness(.82) saturate(.9)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.85));z-index:1}
+.tile .info{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px 24px 24px;display:grid;gap:6px}
+.tile .cat{color:var(--red2);font-size:13px;font-weight:600}
+.tile h3{font-size:clamp(20px,2.1vw,28px)}
+.tile .meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:#c9c7c2;font-size:14px}
+.tile .meta span+span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:#6d6d74;margin-right:16px;vertical-align:middle}
+.tile .go{position:absolute;top:18px;right:18px;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(10,10,11,.7);backdrop-filter:blur(6px);font-size:13px;font-weight:600;opacity:0;transform:translateY(-6px);transition:.35s}
+.tile .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--red);z-index:3;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img,.tile:focus-visible img{transform:scale(1.04);filter:brightness(.95) saturate(1.05)}
+.tile:hover .go,.tile:focus-visible .go{opacity:1;transform:none}
+.tile:hover .bar,.tile:focus-visible .bar{width:100%}
+@media(hover:none){.tile .go{opacity:1;transform:none}}
+@media(max-width:760px){.proj{grid-template-columns:1fr;grid-auto-rows:auto}.tile{grid-column:auto!important;grid-row:auto;aspect-ratio:4/5}.tile.wide{aspect-ratio:4/3}}
+
+/* lightbox */
+dialog{border:0;padding:0;margin:0;inset:0;background:#060607;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;color:var(--ink);overflow:hidden}
+dialog::backdrop{background:rgba(6,6,7,.97)}
+.lb{width:100%;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;padding:16px 20px 18px}
+.lbtop{display:flex;align-items:center;gap:16px}
+.lbtop div{flex:1}
+.lbtop small{color:var(--red2);font-weight:600;font-size:13px}
+.lbtop h3{font-size:20px}
+.lbtop span{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.stage{position:relative;display:grid;place-items:center;min-height:0}
+.stage img{max-width:100%;max-height:calc(100dvh - 190px);object-fit:contain}
+.lb button{width:48px;height:48px;border-radius:50%;border:1px solid #333;background:rgba(20,20,22,.85);font-size:22px;line-height:1;flex:none}
+.stage .p,.stage .n{position:absolute;top:50%;margin-top:-24px}.stage .p{left:0}.stage .n{right:0}
+.thumbs{display:flex;gap:8px;justify-content:center;overflow-x:auto;scroll-snap-type:x mandatory}
+.thumbs{min-height:62px}.thumbs[hidden]{display:none}
+.thumbs button{position:relative;width:84px;height:58px;border-radius:0;padding:0;overflow:hidden;opacity:.45;border:2px solid transparent;scroll-snap-align:center;background:none}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button[aria-current=true]{opacity:1;border-color:var(--red)}
+
+/* services */
+.svc{background:var(--panel);border-block:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}}
+.card{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.card.hot{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset,0 18px 40px -24px rgba(227,20,31,.6)}
+.card .badge{position:absolute;top:-11px;left:22px;background:var(--red);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.card .grp{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red2)}
+.card h3{font-size:22px;margin-top:-6px}
+.card .price{font-family:var(--hd);font-stretch:125%;font-size:40px;font-weight:800;line-height:1}
+.card .slot{display:flex;gap:8px;align-items:baseline;font-size:14px;color:var(--mute);padding:10px 12px;border-radius:8px;background:var(--panel)}
+.card .slot b{color:var(--ink);font-weight:600}
+.card ul{margin:0;padding:0;list-style:none;font-size:15px}
+.card li{padding:7px 0 7px 24px;border-top:1px solid var(--line);position:relative}
+.card li::before{content:"";position:absolute;left:2px;top:13px;width:10px;height:5px;border-left:2px solid var(--red2);border-bottom:2px solid var(--red2);transform:rotate(-45deg)}
+.card .add{font-size:14px;font-weight:600;color:var(--ink);border:1px dashed #3a3a40;border-radius:8px;padding:8px 12px}
+.card .add span{color:var(--mute);font-weight:500}
+.card .inc{font-size:13px;color:var(--mute);margin:0}
+.card p{margin:0}
+.card .btn{margin-top:auto;align-self:stretch}
+.svc .cards{margin-top:32px}
+.card.custom{background:linear-gradient(160deg,#1c0d0f,var(--bg) 70%);border-style:dashed;justify-content:center}
+.card.custom h3{font-size:26px;margin:0}
+.card.custom p{color:var(--mute)}
+
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.book{grid-template-columns:1fr}}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.step{font-size:14px;color:var(--mute);font-weight:600;margin:0 0 10px}
+.step b{color:var(--red2)}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-bottom:24px}
+.types button{min-height:64px;border-radius:8px;border:1px solid var(--line);background:var(--bg);text-align:left;padding:10px 12px;line-height:1.25}
+.types button span{display:block;font-size:13px;color:var(--mute)}
+.types button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red);background:#1c0d0f}
+@media(max-width:480px){.types{grid-template-columns:1fr}}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mhead h3{font-size:22px}
+.mhead button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:18px}
+.mhead button:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .dw{font-size:12px;color:var(--mute);text-align:center;padding:4px 0;font-weight:600}
+.cal button{aspect-ratio:1;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;position:relative;padding:0}
+.cal button:hover:not(:disabled){border-color:var(--ink)}
+.cal button:disabled{cursor:not-allowed;color:#4a4a50;background:transparent;border-color:transparent}
+.cal button.full{color:#6b6b72;text-decoration:line-through;text-decoration-color:var(--red)}
+.cal button.half::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#f0a020}
+.cal button.today{border-color:#555}
+.cal button.sel{background:var(--red);border-color:var(--red);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:18px}
+.slots button{min-height:56px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.slots button span{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.slots button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red);background:#1c0d0f}
+.slots button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#d7d5d0}
+input,select,textarea{font:16px/1.4 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;min-height:48px;width:100%}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red2)}
+.sum{border:1px dashed #3a3a40;border-radius:10px;padding:14px 16px;display:grid;gap:4px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:10px}
+.sum span{color:var(--mute)}
+.warn{background:#2a1a08;border:1px solid #5a3a10;color:#f3c98a;border-radius:8px;padding:10px 12px;font-size:14px}
+.err{color:var(--red2);font-size:14px;min-height:1em;margin:0}
+.trip{display:grid;gap:12px;border:1px solid #5a3a10;background:linear-gradient(180deg,#1f1408,var(--bg));border-radius:10px;padding:14px}
+.trip[hidden]{display:none}
+.trip .warn{margin:0}
+.kmq{display:flex;flex-wrap:wrap;gap:6px}
+.kmq button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:600;color:var(--mute)}
+.kmq button:hover{color:var(--ink);border-color:#555}
+.kmq button[aria-pressed=true]{color:#fff;border-color:var(--red);background:#1c0d0f}
+.calc{display:grid;gap:6px;font-size:15px}
+.calc div{display:flex;justify-content:space-between;gap:10px}
+.calc span{color:var(--mute)}
+.calc .tot{border-top:1px solid var(--line);padding-top:10px;margin-top:4px;align-items:baseline}
+.calc .tot b{font-family:var(--hd);font-stretch:125%;font-size:clamp(20px,6.4vw,28px);white-space:nowrap;font-weight:800;color:var(--red2)}
+.calc .hint{color:var(--mute);font-size:14px}
+.trip .note{margin:0;font-size:13px}
+.done{text-align:center;padding:28px 10px}
+.done .tick{width:64px;height:64px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin:0 auto 16px;font-size:30px;color:#fff}
+.done code{font-family:var(--hd);font-stretch:125%;font-size:28px;color:var(--red2);display:block;margin:8px 0}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* area */
+.area{position:relative;overflow:hidden}
+.area>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.area::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 25%,rgba(10,10,11,.4))}
+.area .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:800px){.area .wrap{grid-template-columns:1fr}}
+.zones{display:grid;gap:12px}
+.zones>div:not(.trip){display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border-radius:10px;background:rgba(20,20,22,.85);border:1px solid var(--line)}
+.zones strong{font-family:var(--hd);font-stretch:125%;font-size:22px;font-weight:800}
+.zones span{color:var(--mute);font-size:14px;text-align:right}
+.zones .on{border-color:var(--red)}
+.zones .on span{color:var(--red2);font-weight:600}
+
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* wordpress */
+html{margin-top:0!important}
+.admin-bar header#top{top:32px}
+@media(max-width:782px){.admin-bar header#top{top:46px}}
+.amelia-box{background:#fff;color:#1a1a1a;border-radius:14px;padding:clamp(8px,2vw,20px);border:1px solid var(--line);min-height:420px}
+.book-note{display:flex;flex-wrap:wrap;gap:10px 24px;margin:18px 0;padding:0;list-style:none;color:var(--mute);font-size:14px}
+.book-note li::before{content:"✓ ";color:var(--red2);font-weight:700}
+.area .tripbox{margin-top:16px}
+.area .tripbox h3{font-size:20px;margin:0}
+</style>
+<?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#home"><img src="<?php echo esc_url($lr_base); ?>img/logo.png" alt="Lensa Rev, moments in motion" width="252" height="36"></a>
+    <nav>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#servis">Servis &amp; harga</a>
+      <a href="#kawasan">Kawasan</a>
+    </nav>
+    <a class="btn red" href="#tempah">Tempah tarikh</a>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="slides" id="slides">
+    <img class="on" src="<?php echo esc_url($lr_base); ?>img/hero-merah.jpg" alt="Dua kereta sport merah memecut di litar waktu malam" data-cat="Event kereta" data-t="Club Parade" style="--op:60% 50%" fetchpriority="high">
+    <img src="<?php echo esc_url($lr_base); ?>img/hs-idham.jpg" alt="Pengantin berpusing bawah pokok" data-cat="Wedding" data-t="Wedding tepi tasik" decoding="async">
+    <img src="<?php echo esc_url($lr_base); ?>img/hs-jazz.jpg" alt="Pemandangan atas car meet di litar" data-cat="Event kereta" data-t="Jazz x City Meet" decoding="async">
+    <img src="<?php echo esc_url($lr_base); ?>img/hs-wanie.jpg" alt="Keluarga tersenyum melihat pengantin" data-cat="Wedding" data-t="Nikah serba putih" style="--op:50% 35%" decoding="async">
+    <img src="<?php echo esc_url($lr_base); ?>img/hs-raya.jpg" alt="Geng berbaju Melayu buat pose senyap" data-cat="Raya" data-t="Potret Raya geng" style="--op:50% 30%" decoding="async">
+  </div>
+  <div class="wrap">
+    <h1>Event kereta. Pre-convo. <span>Wedding.</span></h1>
+    <p>Fotografi sinematik untuk momen yang laju dan momen yang sekali seumur hidup. Cover Selangor &amp; Kuala Lumpur.</p>
+    <div class="herobar">
+      <div class="cta">
+        <a class="btn red" href="#tempah">Semak tarikh kosong</a>
+        <a class="btn" href="#portfolio">Tengok portfolio</a>
+      </div>
+      <div class="sctl" aria-label="Slide gambar latar">
+        <span class="cap" id="scap" aria-live="polite"><b>Event kereta</b>Club Parade</span>
+        <div class="sdots" id="sdots"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="klien" id="klien" aria-labelledby="klien-h">
+  <div class="wrap">
+    <div class="khead">
+      <h2 id="klien-h">Our Clients<sup>05</sup></h2>
+      <p class="lede">Penganjur event kereta yang dah percayakan Lensa Rev untuk rakam hari besar mereka. Klik logo yang bertanda untuk tengok album dia.</p>
+    </div>
+    <ul class="logos">
+      <li><button class="lg" type="button" data-cl="jazz" aria-label="Jazz x City: tengok album"><img src="<?php echo esc_url($lr_base); ?>img/klien/jazz-x-city.webp" alt="Jazz x City" width="640" height="261" loading="lazy"><span class="tag" data-n></span></button></li>
+      <li><img src="<?php echo esc_url($lr_base); ?>img/klien/perodua-vs-proton.webp" alt="Perodua vs Proton Day Vol 4" width="640" height="300" loading="lazy"></li>
+      <li><img src="<?php echo esc_url($lr_base); ?>img/klien/saga-day.webp" alt="Official Saga Day Vol 4" width="640" height="234" loading="lazy"></li>
+      <li><button class="lg" type="button" data-cl="bezza" aria-label="Official Bezza Day 4.0: tengok album"><img src="<?php echo esc_url($lr_base); ?>img/klien/bezza-day.webp" alt="Official Bezza Day 4.0" width="640" height="304" loading="lazy"><span class="tag" data-n></span></button></li>
+      <li><img src="<?php echo esc_url($lr_base); ?>img/klien/ativa-day.webp" alt="Ativa Day" width="640" height="264" loading="lazy"></li>
+    </ul>
+  </div>
+</section>
+
+<section id="portfolio" class="pf">
+  <div class="wrap">
+    <div class="pfhead">
+      <h2>Portfolio</h2>
+      <p class="lede">Siri penuh dari setiap shoot. Pilih satu projek untuk tengok semua gambar dalam siri tu.</p>
+    </div>
+    <div class="tabs" id="chips" role="tablist" aria-label="Tapis kategori"></div>
+    <div class="clbar" id="clbar" hidden></div>
+    <div class="proj" id="grid"></div>
+    <div class="more" id="more" hidden><button type="button" id="moreBtn" aria-controls="grid" aria-expanded="false"></button></div>
+  </div>
+</section>
+
+<dialog id="lb" aria-label="Galeri projek">
+  <div class="lb">
+    <div class="lbtop">
+      <div><small id="lbCat"></small><h3 id="lbTitle"></h3></div>
+      <span id="lbCount"></span>
+      <button id="lbX" aria-label="Tutup">✕</button>
+    </div>
+    <div class="stage">
+      <img id="lbImg" alt="">
+      <button class="p" id="lbP" aria-label="Gambar sebelum">‹</button>
+      <button class="n" id="lbN" aria-label="Gambar seterusnya">›</button>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+</dialog>
+
+<section class="svc" id="servis">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Servis &amp; pakej</h2>
+        <p class="lede">Harga pakej tetap, tak ada caj tersembunyi. Semua pakej dapat unlimited photos, semua gambar full edited. Luar Selangor &amp; KL, tambah RM0.90 per km (sehala).</p>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section id="tempah">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Tempah tarikh shoot</h2>
+        <p class="lede">Pilih pakej, klik tarikh yang kosong, isi maklumat dan terus hantar. Ambil tempahan setiap hari.</p>
+      </div>
+    </div>
+    <ul class="book-note">
+      <li>Pilih pakej &amp; tarikh yang kosong</li>
+      <li>Slot yang dah diambil auto tutup</li>
+      <li>Lensa Rev WhatsApp untuk sahkan detail &amp; deposit</li>
+    </ul>
+    <div class="amelia-box"><?php echo do_shortcode('[ameliastepbooking]'); ?></div>
+    <p class="note">Shoot luar Selangor &amp; KL? Kira caj perjalanan kat <a href="#kawasan" style="color:var(--red2)">kalkulator bawah</a>.</p>
+  </div>
+</section>
+
+<section class="area" id="kawasan">
+  <img src="<?php echo esc_url($lr_base); ?>img/car-meet.jpg" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div>
+      <h2>Kawasan liputan</h2>
+      <p class="lede">Base kat Lembah Klang. Harga pakej dah termasuk kos perjalanan dalam Selangor &amp; KL. Negeri lain pun boleh, caj ikut jarak.</p>
+    </div>
+    <div class="zones">
+      <div class="on"><strong>Kuala Lumpur</strong><span>Tiada caj tambahan</span></div>
+      <div class="on"><strong>Selangor</strong><span>Tiada caj tambahan</span></div>
+      <div><strong>Negeri lain</strong><span>Boleh, tambah caj perjalanan RM0.90 per km (sehala)</span></div>
+      <div class="trip tripbox" id="tripCalc">
+        <h3>Kalkulator caj perjalanan</h3>
+        <p class="warn">Luar Selangor &amp; KL: RM0.90 per km, kira <b>sehala</b> dari Lembah Klang.</p>
+        <label>Pakej<select id="cPkg"></select></label>
+        <label>Jarak sehala ke venue (km)<input id="fKm" type="number" inputmode="numeric" min="0" max="2000" step="1" placeholder="Contoh: 205"></label>
+        <div class="kmq" id="kmq" aria-label="Anggaran jarak dari KL"></div>
+        <div class="calc" id="calc" aria-live="polite"></div>
+        <p class="note">Jarak bandar tu anggaran je. Semak jarak sebenar kat Google Maps, jumlah akhir kita sahkan lepas tempahan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#home"><img src="<?php echo esc_url($lr_base); ?>img/logo.png" alt="Lensa Rev" style="height:30px"></a>
+    <span>Event kereta · Pre-convo · Wedding — Selangor &amp; Kuala Lumpur</span>
+    <span>WhatsApp &amp; Instagram akan dimasukkan</span>
+  </div>
+</footer>
+
+<script>
+{
+const CAT={semua:'Semua',kereta:'Event kereta',convo:'Pre-convo',wedding:'Wedding',raya:'Raya',event:'Event & majlis'};
+const KL={jazz:'Jazz x City',bezza:'Official Bezza Day 4.0'};
+const BASE=['1 Shooter','Unlimited photos','Full edited photos'];
+const JP='Harga termasuk kos perjalanan dalam Selangor & KL',JPP='Harga termasuk kos perjalanan & penginapan dalam Selangor & KL';
+const S=[
+ {id:'kereta',g:'Event kereta',n:'Full Event Kereta',p:1500,slot:'Sehingga event selesai',full:1,f:BASE,add:['Add-on shooter','RM500'],inc:JPP},
+ {id:'event',g:'Event',n:'Event',p:800,slot:'5 jam',f:BASE,add:['Add-on shooter','RM500'],inc:JP},
+ {id:'convo',g:'Graduasi',n:'Pre-convo',p:350,slot:'Maks 2 jam',f:BASE,add:['Add-on','RM30 per pax'],inc:JP},
+ {id:'tunang',g:'Pertunangan',n:'Tunang',p:650,slot:'4 jam',f:BASE,inc:JP},
+ {id:'nikah',g:'Akad nikah',n:'Nikah',p:800,slot:'5 jam',f:['1 Shooter','Indoor & outdoor','Unlimited photos','Full edited photos'],inc:JP},
+ {id:'wedB',g:'Wedding',n:'Wedding Pakej B',p:1500,slot:'Sehari penuh',full:1,f:['1 Photographer','1 Content creator','Indoor & outdoor','Unlimited photos','Full edited photos','3 Video highlight (portrait)'],inc:JPP},
+ {id:'wedA',g:'Wedding',n:'Wedding Pakej A',p:3000,slot:'Sehari penuh',full:1,hot:'Paling lengkap',f:['1 Photographer','1 Videographer','1 Content creator','1 Video wedding','Indoor & outdoor','Unlimited photos','Full edited photos','3 Video highlight (portrait)'],inc:JPP}
+];
+const svcOf=id=>S.find(x=>x.id===id);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rm=n=>'RM'+n.toLocaleString('en-MY',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});
+const PERKM=0.9,TOWNS=[['Seremban',70],['Melaka',150],['Ipoh',205],['Kuantan',250],['Johor Bahru',330],['Pulau Pinang',355]];
+const IMG=<?php echo wp_json_encode($lr_base.'img/'); ?>;
+const trip=()=>{const km=Math.round(Number($('#fKm').value));return km>0&&km<=2000?{km,c:Math.round(km*PERKM*100)/100}:{km:0,c:0}};
+
+/* header */
+const hd=$('#top');
+const onScroll=()=>hd.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* portfolio */
+(()=>{const hero=document.getElementById('home'),imgs=[...document.querySelectorAll('#slides img')],dots=document.getElementById('sdots'),cap=document.getElementById('scap'),DUR=6000,still=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0,t=null;
+dots.innerHTML=imgs.map((m,k)=>`<button type="button" aria-label="Slide ${k+1}: ${m.dataset.t}"></button>`).join('');const bs=[...dots.children];
+function go(n){imgs[i].classList.remove('on');i=(n+imgs.length)%imgs.length;imgs[i].classList.add('on');
+ bs.forEach((b,k)=>{b.classList.remove('on','done');if(k<i)b.classList.add('done')});void dots.offsetWidth;bs[i].classList.add('on');bs[i].setAttribute('aria-current','true');bs.forEach((b,k)=>k!==i&&b.removeAttribute('aria-current'));
+ cap.innerHTML=`<b>${imgs[i].dataset.cat}</b>${imgs[i].dataset.t}`;sched()}
+function sched(){clearTimeout(t);if(still||document.hidden)return;t=setTimeout(()=>go(i+1),DUR)}
+bs.forEach((b,k)=>b.addEventListener('click',()=>go(k)));
+document.addEventListener('visibilitychange',()=>{hero.classList.toggle('paused',document.hidden);document.hidden?clearTimeout(t):go(i)});
+dots.style.setProperty('--dur',DUR/1000+'s');go(0)})();
+const PR=[
+ {t:'Resepsi malam bunga api',c:'wedding',y:2025,cv:0,ph:[['naim-bungaapi','Bunga api, detik paling manis malam tu'],['naim-tarik','Tarik tali dengan geng pengapit'],['naim-bunga','Baling bunga tangan'],['naim-cemburu','Pengapit buat-buat cemburu'],['naim-geng','Gelak sakan dengan kawan-kawan']]},
+ {cl:'bezza',t:'Official Bezza Day 4.0',c:'kereta',y:2026,cv:0,ph:[['bezza-barisan','Barisan Bezza modified, langit biru'],['bezza-merah','Bezza merah masuk zon penilaian'],['bezza-jdm','Bezza hitam gaya JDM'],['bezza-trofi','Koleksi trofi depan kereta juara'],['bezza-pentas','Cabutan hadiah atas pentas']]},
+ {t:'Wedding tepi tasik',c:'wedding',y:2026,cv:1,ph:[['idham-tasik','Pasangan berjalan tepi tasik'],['idham-pusing','Pusing bawah pokok'],['idham-jalan','Ketawa sambil berjalan, veil terbang'],['idham-depan','Fokus pengantin perempuan'],['idham-tunjuk','Candid pengantin lelaki']]},
+ {t:'Carsmix 2025',c:'kereta',y:2025,cv:0,ph:[['carsmix-bmw','Sedan wrap chrome ungu, rim mesh'],['carsmix-bezza','Sedan hitam stance, lantai basah'],['carsmix-barisan','Barisan kereta modified bawah bumbung solar'],['carsmix-civic','Hatchback build di booth garaj'],['carsmix-sonata','Sedan putih masuk ke venue']]},
+ {t:'Graduasi bersama keluarga',c:'convo',y:2026,cv:0,ph:[['convo-family','Bersama keluarga'],['convo-lontar','Lontar topi'],['convo-tangga','Potret di tangga'],['convo-potret','Potret solo'],['convo-atas','Potret dari atas']]},
+ {t:'Nikah & sesi outdoor serba hitam',c:'wedding',y:2025,cv:0,ph:[['aliff-bangku','Senyum berdua atas bangku'],['aliff-jambangan','Usik guna jambangan bunga'],['aliff-rumahkayu','Potret depan rumah kayu'],['aliff-usik','Sesi indoor, gurau senda'],['aliff-hantaran','Detail hantaran buah']]},
+ {cl:'jazz',t:'Jazz x City Meet',c:'kereta',y:2026,loc:'Litar Sepang',cv:0,ph:[['jazz-padang','Pemandangan atas meet'],['car-meet','Barisan kereta di pit'],['jazz-oren','City oren, pintu terbuka'],['jazz-enjin','Ruang enjin Jazz'],['city-kuning','City kuning, sport rim merah']]},
+ {cl:'jazz',t:'Club Parade',c:'kereta',y:2026,loc:'Litar Sepang',cv:0,ph:[['hero-merah','Dua coupe merah di trek'],['kereta-konvoi','Konvoi warna-warni waktu malam'],['kereta-biru','Sedan biru di selekoh'],['kereta-putih','Hatchback putih, teknik panning'],['kereta-195','Night run di trek']]},
+ {t:'Majlis & persembahan kanak-kanak',c:'event',y:2025,cv:0,ph:[['magik-tari','Persembahan tarian kanak-kanak'],['magik-cermin','Gaya cermin mata hitam'],['magik-gaya','Pose penuh yakin'],['magik-ucapan','Ucapan perasmian'],['magik-kenangan','Abadikan kenangan, cenderahati']]},
+ {t:'Akad & sesi outdoor',c:'wedding',y:2025,cv:2,ph:[['khai-hutan','Pengantin di hutan simpan'],['khai-berdiri','Potret berdua, tona moody'],['khai-pengapit','Bersama pengapit'],['khai-akad','Detik akad ditandatangani'],['khai-saksi','Pendaftaran nikah bersama saksi']]},
+ {t:'Potret Raya geng',c:'raya',y:2026,cv:0,ph:[['raya-shh','Geng "shh" bawah pokok kelapa'],['raya-duduk','Potret berkumpulan tepi kolam'],['raya-bangku','Senyum santai di bangku'],['raya-kerusi','Potret editorial'],['raya-geng','Geng baju Melayu']]},
+ {t:'Raya set retro tepi tasik',c:'raya',y:2026,cv:0,ph:[['arif-payung','Gaya bebas bawah payung kertas'],['arif-duitraya','Momen hulur duit raya'],['arif-tasik','Potret payung kertas tepi tasik'],['arif-bangku','Santai atas bangku kayu'],['arif-bertiga','Potret bertiga, set kampung retro']]},
+ {t:'Nikah serba putih',c:'wedding',y:2025,cv:0,ph:[['wanie-reaksi','Reaksi keluarga, candid'],['wanie-tingkap','Pengantin di jendela rumah kayu'],['wanie-rumput','Pelukan atas rumput'],['wanie-sahabat','Pengantin bersama sahabat'],['wanie-cincin','Inai & cincin']]},
+ {t:'Resepsi & sesi outdoor',c:'wedding',y:2024,cv:0,ph:[['ainin-pelamin','Pasangan di pelamin'],['ainin-kasut','Detik kecil sebelum naik pelamin'],['ainin-tasik','Saling pandang tepi tasik'],['ainin-peluk','Pelukan penuh emosi'],['ainin-taman','Outdoor di taman tasik']]},
+ {t:'Sidang media event kereta',c:'kereta',y:2026,cv:0,ph:[['sidang-skrin','Ucapan depan skrin event'],['sidang-media','Ucapan penaja utama'],['sidang-panel','Panel menjawab soalan'],['sidang-meja','Meja panel'],['sidang-dewan','Suasana dewan']]},
+ {t:'Nikah, sesi indoor',c:'wedding',y:2024,cv:0,ph:[['yana-potret','Potret pengantin perempuan'],['yana-senyum','Senyum bersama bunga'],['yana-henna','Tunjuk inai'],['yana-bunga','Detail bunga tangan'],['yana-inai','Inai di jari']]},
+ {t:'Pengantin, sesi outdoor',c:'wedding',y:2026,cv:0,ph:[['wedding-angkat','Momen pengantin'],['wedding-tawa','Senyum yang tak dibuat-buat'],['wedding-lebar','Sesi outdoor'],['wedding-tangga','Di tangga rumah tradisional'],['wedding-senyum','Candid pengantin perempuan']]},
+ {t:'Hari konvokesyen',c:'convo',y:2024,cv:0,ph:[['anas-peluk','Pelukan lepas majlis'],['anas-keluarga','Bersama mak ayah']]}
+];
+let filt='semua',shown=[],opened=false;
+const LIM=7,chips=$('#chips'),grid=$('#grid'),more=$('#more'),moreBtn=$('#moreBtn'),clbar=$('#clbar');
+const pick=k=>PR.filter(p=>k==='semua'||p.c===k||p.cl&&k==='cl:'+p.cl);
+function drawChips(){chips.innerHTML=Object.entries(CAT).map(([k,v])=>`<button role="tab" data-k="${k}" aria-selected="${k===filt}">${v}<sup>${pick(k).length}</sup></button>`).join('')}
+function spans(n){const PAT=[8,4,4,4,4,4,8];const sp=Array.from({length:n},(_,i)=>PAT[i%7]);let row=0;sp.forEach(w=>{if(row+w>12)row=0;row+=w;if(row===12)row=0});if(row)sp[n-1]+=12-row;return sp}
+function drawGrid(from){
+  const all=pick(filt);shown=opened||all.length<=LIM+1?all:all.slice(0,LIM);
+  const sp=spans(shown.length);
+  grid.innerHTML=shown.map((p,i)=>{const c=p.ph[p.cv];return `<button class="tile${sp[i]>=8?' wide':''}${from!=null&&i>=from?' in':''}" style="grid-column:span ${sp[i]}${from!=null&&i>=from?`;animation-delay:${(i-from)*70}ms`:''}" data-i="${i}"><img src="<?php echo esc_url($lr_base); ?>img/${c[0]}.jpg" alt="${esc(c[1])}" loading="lazy"><span class="go">Lihat siri →</span><span class="info"><span class="cat">${CAT[p.c]}</span><h3>${esc(p.t)}</h3><span class="meta"><span>${p.ph.length} gambar</span>${p.loc?`<span>${esc(p.loc)}</span>`:''}<span>${p.y}</span></span></span><span class="bar"></span></button>`}).join('');
+  const hid=all.length-LIM;more.hidden=all.length<=LIM+1;
+  moreBtn.setAttribute('aria-expanded',opened);
+  moreBtn.innerHTML=opened?'Tunjuk kurang <i aria-hidden="true">↑</i>':`Lihat Lagi <span>${hid} album lagi</span> <i aria-hidden="true">↓</i>`;
+  const cl=filt.startsWith('cl:')&&filt.slice(3);clbar.hidden=!cl;
+  if(cl)clbar.innerHTML=`<p>Album klien: <b>${esc(KL[cl])}</b> · ${all.length} siri</p><button type="button" id="clX">Tunjuk semua album ✕</button>`;
+}
+function setFilt(k){filt=k;opened=false;drawChips();drawGrid()}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFilt(b.dataset.k)});
+clbar.addEventListener('click',e=>{if(e.target.closest('#clX'))setFilt('semua')});
+moreBtn.addEventListener('click',()=>{
+  if(opened){opened=false;drawGrid();$('#portfolio').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+  opened=true;drawGrid(LIM);const f=grid.children[LIM];if(f)f.focus({preventScroll:true});
+});
+document.querySelectorAll('.logos .lg').forEach(b=>{const n=PR.filter(p=>p.cl===b.dataset.cl).length;b.querySelector('.tag').textContent=n+' album →';
+  b.addEventListener('click',()=>{setFilt('cl:'+b.dataset.cl);if(shown.length===1){openLb(0);return}$('#portfolio').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})});
+drawChips();drawGrid();
+
+/* lightbox */
+const lb=$('#lb');let cur=null,li=0;
+function showLb(i){const ph=cur.ph;li=(i+ph.length)%ph.length;$('#lbImg').src=`${IMG}${ph[li][0]}.jpg`;$('#lbImg').alt=ph[li][1];$('#lbCount').textContent=`${li+1} / ${ph.length}`;
+  [...$('#thumbs').children].forEach((b,j)=>b.setAttribute('aria-current',j===li));
+  const many=ph.length>1;$('#lbP').hidden=!many;$('#lbN').hidden=!many;$('#thumbs').hidden=!many}
+function openLb(i){cur=shown[i];$('#lbCat').textContent=CAT[cur.c]+(cur.loc?' · '+cur.loc:'');$('#lbTitle').textContent=cur.t;
+  $('#thumbs').innerHTML=cur.ph.map((x,j)=>`<button data-j="${j}" aria-label="Gambar ${j+1}"><img src="<?php echo esc_url($lr_base); ?>img/${x[0]}.jpg" alt=""></button>`).join('');
+  showLb(cur.cv);if(lb.showModal)lb.showModal();else lb.setAttribute('open','')}
+grid.addEventListener('click',e=>{const f=e.target.closest('.tile');if(f)openLb(+f.dataset.i)});
+$('#thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showLb(+b.dataset.j)});
+$('#lbX').onclick=()=>lb.close();$('#lbP').onclick=()=>showLb(li-1);$('#lbN').onclick=()=>showLb(li+1);
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showLb(li-1);if(e.key==='ArrowRight')showLb(li+1)});
+
+/* services */
+$('#cards').innerHTML=S.map(s=>`<article class="card${s.hot?' hot':''}">${s.hot?`<span class="badge">${s.hot}</span>`:''}<span class="grp">${s.g}</span><h3>${esc(s.n)}</h3><p class="price">${rm(s.p)}</p><p class="slot"><span>Slot</span><b>${s.slot}</b></p><ul>${s.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${s.add?`<p class="add">${s.add[0]} <span>·</span> ${s.add[1]}</p>`:''}<p class="inc">*${esc(s.inc)}</p><a class="btn${s.hot?' red':''}" href="#tempah" data-svc="${s.id}" aria-label="Tempah ${esc(s.n)}">Tempah pakej ni →</a></article>`).join('')+`<article class="card custom"><span class="grp">Pakej custom</span><h3>Tak jumpa yang ngam?</h3><p>Nak gabung tunang + nikah, event dua hari atau tambah shooter? Tempah tarikh dulu, tulis apa kau nak dalam nota. Kita susun pakej ikut bajet kau.</p><a class="btn" href="#tempah">Semak tarikh kosong →</a></article>`;
+$('#cards').addEventListener('click',e=>{const a=e.target.closest('[data-svc]');if(a){$('#cPkg').value=a.dataset.svc;drawCalc()}});
+
+/* travel calculator */
+$('#cPkg').innerHTML=S.map(s=>`<option value="${s.id}">${esc(s.n)} · ${rm(s.p)}</option>`).join('');
+function drawCalc(){
+  const t=trip(),s=svcOf($('#cPkg').value);
+  $('#kmq').innerHTML=TOWNS.map(([n,k])=>`<button type="button" data-km="${k}" aria-pressed="${t.km===k}">${n} ~${k} km</button>`).join('');
+  $('#calc').innerHTML=t.km?`<div><span>${esc(s.n)}</span><b>${rm(s.p)}</b></div><div><span>Perjalanan ${t.km} km × RM0.90</span><b>${rm(t.c)}</b></div><div class="tot"><span>Jumlah anggaran</span><b>${rm(s.p+t.c)}</b></div>`:`<p class="hint" style="margin:0">Masukkan jarak atau pilih bandar terdekat untuk tengok jumlah.</p>`;
+}
+$('#cPkg').addEventListener('change',drawCalc);
+$('#fKm').addEventListener('input',drawCalc);
+$('#kmq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#fKm').value=b.dataset.km;drawCalc()});
+drawCalc();
+}
+</script>
+<?php wp_footer(); ?>
+</body>
+</html>
