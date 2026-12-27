@@ -239,6 +239,41 @@ dialog::backdrop{background:rgba(6,6,7,.97)}
 .card.custom h3{font-size:26px;margin:0}
 .card.custom p{color:var(--mute)}
 
+/* price list */
+.svwrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:56px;align-items:start}
+@media(max-width:900px){.svwrap{grid-template-columns:1fr;gap:28px}}
+.svhead h2{font-size:clamp(40px,5vw,76px)}
+.svhead .dep{color:#d7d5d0;font-size:15px;margin:18px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+.svhead .dep b{color:var(--red2)}.svhead .dep span{color:var(--mute)}
+.svc .cards{display:block;margin:0}
+.pk{border-bottom:1px solid var(--line)}
+.pk:first-child{border-top:1px solid var(--line)}
+.pkh{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:baseline;gap:12px;padding:22px 4px;min-height:44px}
+.pkh:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+.pkn{font-family:var(--hd);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(17px,2vw,26px);line-height:1.1;transition:color .25s}
+.pks{font:11px 'DM Mono',ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.pkh .lead{flex:1;min-width:16px;border-bottom:1px dotted #4a4a52;transform:translateY(-5px)}
+.pkp{font-family:var(--hd);font-stretch:125%;font-weight:800;color:var(--red2);font-size:clamp(18px,1.9vw,26px);white-space:nowrap}
+.pkh i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #3a3a40;display:grid;place-items:center;font-size:18px;line-height:1;align-self:center;transition:transform .3s,background .3s,border-color .3s}
+.pkh:hover .pkn{color:var(--red2)}
+.pkh[aria-expanded=true] i{transform:rotate(45deg);background:var(--red);border-color:var(--red)}
+.pkhot{font:10px 'DM Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;background:var(--red);color:#fff;padding:4px 8px;white-space:nowrap;align-self:center}
+.pkb{padding:4px 4px 28px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 40px;animation:pkIn .35s ease both}
+.pkb[hidden]{display:none}
+@keyframes pkIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.pkb ul{margin:0;padding:0;list-style:none;columns:2;column-gap:24px;font-size:15px}
+.pkb li{padding:6px 0 6px 22px;position:relative;break-inside:avoid}
+.pkb li::before{content:"";position:absolute;left:2px;top:12px;width:10px;height:5px;border-left:2px solid var(--red2);border-bottom:2px solid var(--red2);transform:rotate(-45deg)}
+.pkb .side{display:grid;gap:12px;align-content:start}
+.pkb .meta{display:flex;flex-wrap:wrap;gap:8px}
+.pkb .meta span{font:11px 'DM Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;border:1px solid #3a3a40;padding:7px 10px;color:#d7d5d0}
+.pkb .meta b{color:var(--ink);font-weight:400}
+.pkb .inc{font-size:13px;color:var(--mute);margin:0}
+.pkb .btn{justify-self:start}
+@media(max-width:640px){.pkh{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;row-gap:6px;align-items:center}.pkh .pkn{grid-area:1/1;font-size:16px}.pkh .pkp{grid-area:1/2}.pkh i{grid-area:1/3}.pkh .lead{display:none}.pkh .pkhot{grid-area:2/1;justify-self:start}.pkh .pks{grid-column:1/-1}.pkb{grid-template-columns:1fr}.pkb ul{columns:1}}
+.pkcustom{margin-top:22px;padding:18px 20px;border:1px dashed #3a3a40;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;color:var(--mute);font-size:15px}
+.pkcustom b{color:var(--ink)}
+
 /* booking */
 .book{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
 @media(max-width:900px){.book{grid-template-columns:1fr}}
@@ -324,6 +359,7 @@ html{margin-top:0!important}
 .admin-bar header#top{top:32px}
 @media(max-width:782px){.admin-bar header#top{top:46px}}
 .amelia-box{min-height:420px}
+.amelia-box.amelia-pop{min-height:0}
 /* Amelia form: dark + red. Amelia sets these colours inline on many elements; !important wins over inline. */
 .amelia-box,.amelia-box *,.el-popper,.el-popper *{--am-c-primary:#e3141f!important;--am-c-primary-op10:rgba(227,20,31,.14)!important;--am-c-success:#2fbf71!important;--am-c-success-op10:rgba(47,191,113,.12)!important;--am-c-success-op20:rgba(47,191,113,.2)!important;--am-c-error:#ff5a63!important;--am-c-warning:#f0a020!important;--am-c-main-bgr:#141416!important;--am-c-main-heading-text:#f3f1ed!important;--am-c-main-heading-text-op15:rgba(243,241,237,.1)!important;--am-c-main-text:#d7d5d0!important;--am-c-main-text-op15:rgba(243,241,237,.1)!important;--am-c-sb-bgr:#0a0a0b!important;--am-c-sb-text:#f3f1ed!important;--am-c-sb-text-op5:rgba(243,241,237,.05)!important;--am-c-sb-text-op10:rgba(243,241,237,.1)!important;--am-c-sb-text-op60:rgba(243,241,237,.6)!important;--am-c-inp-bgr:#0a0a0b!important;--am-c-inp-border:#34343a!important;--am-c-inp-text:#f3f1ed!important;--am-c-inp-placeholder:#8a8a92!important;--am-c-drop-bgr:#1b1b1e!important;--am-c-drop-text:#f3f1ed!important;--am-c-select-bgr:#0a0a0b!important;--am-c-select-border:#34343a!important;--am-c-select-placeholder:#8a8a92!important;--am-c-select-shadow:transparent!important;--am-c-select-text:#f3f1ed!important;--am-c-select-text-op03:rgba(243,241,237,.03)!important;--am-c-select-text-op06:rgba(243,241,237,.06)!important;--am-c-select-text-op40:rgba(243,241,237,.4)!important;--am-c-select-text-op50:rgba(243,241,237,.5)!important;--am-c-select-text-op60:rgba(243,241,237,.6)!important;--am-c-option-bgr:#1b1b1e!important;--am-c-option-border:#1b1b1e!important;--am-c-option-hover:rgba(243,241,237,.08)!important;--am-c-option-selected:#ff3b44!important;--am-c-option-selected-op10:rgba(227,20,31,.16)!important;--am-c-option-text:#f3f1ed!important;--am-c-option-text-op15:rgba(243,241,237,.15)!important;--am-c-option-text-op50:rgba(243,241,237,.5)!important;--am-c-option-text-op65:rgba(243,241,237,.65)!important;--am-c-option-img-bgr:#e3141f!important;--am-c-option-img-text:#fff!important;--am-c-cal-selected:#e3141f!important;--am-c-cal-selected-op80:rgba(227,20,31,.8)!important;--am-c-cal-selected-text:#fff!important;--am-c-cal-disabled:rgba(243,241,237,.02)!important;--am-c-cal-disabled-op10:rgba(243,241,237,.05)!important;--am-c-cal-disabled-op60:rgba(243,241,237,.25)!important;--am-c-cal-disabled-text:#55555c!important;--am-c-cal-waiting:rgba(243,241,237,.04)!important;--am-c-cal-waiting-op40:rgba(243,241,237,.4)!important;--am-c-cal-waiting-text:#d7d5d0!important;--am-c-advsc-bgr-op10:rgba(243,241,237,.08)!important;--am-c-advsc-switch-active-bgr:#2a2a2f!important;--am-c-advsc-switch-bgr:rgba(243,241,237,.06)!important;--am-c-ps-text:#d7d5d0!important;--am-c-ps-text-op06:rgba(243,241,237,.06)!important;--am-c-ps-text-op20:rgba(243,241,237,.2)!important;--am-c-ps-text-op60:rgba(243,241,237,.6)!important;--am-c-spb-bgr:#1b1b1e!important;--am-c-spb-text:#f3f1ed!important;--am-c-spb-text-op10:rgba(243,241,237,.1)!important;--am-c-skeleton-op20:rgba(243,241,237,.08)!important;--am-c-skeleton-op60:rgba(243,241,237,.2)!important;--am-c-skeleton-sb-op20:rgba(243,241,237,.08)!important;--am-c-skeleton-sb-op60:rgba(243,241,237,.2)!important;--am-c-btn-prim:#e3141f!important;--am-c-btn-prim-text:#fff!important;--am-c-btn-sec:#2a2a2f!important;--am-c-btn-sec-text:#fff!important;--am-c-cal-init:#e3141f!important;--am-c-cal-init-text:#ff6b72!important;--am-c-cal-init-op10:rgba(227,20,31,0.1)!important;--am-c-cal-init-op20:rgba(227,20,31,0.18)!important;--am-c-cal-init-op30:rgba(227,20,31,0.3)!important;--am-c-cal-init-op60:rgba(227,20,31,0.6)!important;--am-c-cal-init-op80:rgba(227,20,31,0.8)!important;--am-c-cal-low:#e3141f!important;--am-c-cal-low-text:#ff6b72!important;--am-c-cal-low-op10:rgba(227,20,31,0.1)!important;--am-c-cal-low-op20:rgba(227,20,31,0.18)!important;--am-c-cal-low-op30:rgba(227,20,31,0.3)!important;--am-c-cal-low-op60:rgba(227,20,31,0.6)!important;--am-c-cal-low-op80:rgba(227,20,31,0.8)!important;--am-c-cal-high:#e3141f!important;--am-c-cal-high-text:#ff6b72!important;--am-c-cal-high-op10:rgba(227,20,31,0.1)!important;--am-c-cal-high-op20:rgba(227,20,31,0.18)!important;--am-c-cal-high-op30:rgba(227,20,31,0.3)!important;--am-c-cal-high-op60:rgba(227,20,31,0.6)!important;--am-c-cal-high-op80:rgba(227,20,31,0.8)!important}
 .amelia-box .am-fs__wrapper{--am-font-family:Inter,system-ui,sans-serif!important;--am-mw-main:880px!important;border:1px solid var(--line);box-shadow:none!important}
@@ -445,13 +481,12 @@ html{margin-top:0!important}
   </div>
 </section>
 <section class="svc" id="servis">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <p class="kick">Servis &amp; pakej</p>
-        <h2>Pilih babak <em>kau.</em></h2>
-        <p class="lede">Harga pakej tetap, tak ada caj tersembunyi. Semua pakej dapat unlimited photos, semua gambar full edited. Luar Selangor &amp; KL, tambah RM100.</p>
-      </div>
+  <div class="wrap svwrap">
+    <div class="svhead">
+      <p class="kick">Servis &amp; pakej</p>
+      <h2>Pilih babak <em>kau.</em></h2>
+      <p class="lede">Harga pakej tetap, tak ada caj tersembunyi. Semua pakej dapat unlimited photos, semua gambar full edited. Luar Selangor &amp; KL, tambah RM100.</p>
+      <p class="dep">Depo <b>RM150</b> untuk kunci tarikh <span>(Full Event Kereta RM500)</span>. Tekan pakej untuk tengok details &amp; terus tempah.</p>
     </div>
     <div class="cards" id="cards"></div>
   </div>
@@ -484,6 +519,7 @@ html{margin-top:0!important}
       <li>Lensa Rev WhatsApp untuk sahkan detail shoot</li>
     </ul>
     <div class="amelia-box"><?php echo do_shortcode('[ameliastepbooking]'); ?></div>
+    <div class="amelia-box amelia-pop"><?php foreach ([1,2,3,4,5,6,7] as $lr_s) echo do_shortcode('[ameliastepbooking service='.$lr_s.' trigger=lr-book-'.$lr_s.' trigger_type=id in_dialog=1]'); ?></div>
     <p class="note">Shoot luar Selangor &amp; KL? Tick tambahan <b>"Shoot luar Selangor &amp; KL"</b> (+RM100) dalam borang. Nak tanya dulu? <a href="https://wa.me/60165561779?text=Hai%20Lensa%20Rev%2C%20saya%20nak%20tanya%20pasal%20photoshoot" target="_blank" rel="noopener" style="color:var(--red2)">WhatsApp 016-556 1779</a>.</p>
   </div>
 </section>
@@ -627,7 +663,10 @@ $('#lbX').onclick=()=>lb.close();$('#lbP').onclick=()=>showLb(li-1);$('#lbN').on
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showLb(li-1);if(e.key==='ArrowRight')showLb(li+1)});
 
 /* services */
-$('#cards').innerHTML=S.map(s=>`<article class="card${s.hot?' hot':''}">${s.hot?`<span class="badge">${s.hot}</span>`:''}<span class="grp">${s.g}</span><h3>${esc(s.n)}</h3><p class="price">${rm(s.p)}</p><p class="slot"><span>Slot</span><b>${s.slot}</b></p><ul>${s.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${s.add?`<p class="add">${s.add[0]} <span>·</span> ${s.add[1]}</p>`:''}<p class="inc">*${esc(s.inc)}</p><a class="btn${s.hot?' red':''}" href="#tempah" data-svc="${s.id}" aria-label="Tempah ${esc(s.n)}">Tempah pakej ni →</a></article>`).join('')+`<article class="card custom"><span class="grp">Pakej custom</span><h3>Tak jumpa yang ngam?</h3><p>Nak gabung tunang + nikah, event dua hari atau tambah shooter? Tempah tarikh dulu, tulis apa kau nak dalam nota. Kita susun pakej ikut bajet kau.</p><a class="btn" href="#tempah">Semak tarikh kosong →</a></article>`;
+const AM={kereta:1,event:2,convo:3,tunang:4,nikah:5,wedB:6,wedA:7},ORD=['wedA','wedB','kereta','event','nikah','tunang','convo'];
+$('#cards').innerHTML=ORD.map(svcOf).map(s=>`<div class="pk"><button type="button" class="pkh" aria-expanded="false" aria-controls="pk-${s.id}"><span class="pkn">${esc(s.n)}</span>${s.hot?`<span class="pkhot">${esc(s.hot)}</span>`:''}<span class="pks">${esc(s.slot)}</span><span class="lead" aria-hidden="true"></span><span class="pkp">${rm(s.p)}</span><i aria-hidden="true">+</i></button><div class="pkb" id="pk-${s.id}" hidden><ul>${s.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="side"><div class="meta"><span>${esc(s.g)}</span><span>Slot <b>${esc(s.slot)}</b></span>${s.add?`<span>${esc(s.add[0])} <b>${esc(s.add[1])}</b></span>`:''}</div><p class="inc">*${esc(s.inc)}</p><button type="button" class="btn red lr-book" id="lr-book-${AM[s.id]}" data-svc="${s.id}">Tempah ${esc(s.n)} →</button></div></div></div>`).join('')+`<p class="pkcustom"><span><b>Tak jumpa yang ngam?</b> Gabung tunang + nikah, event dua hari atau tambah shooter: tempah tarikh dulu, tulis dalam nota.</span><a class="btn" href="#tempah">Semak tarikh kosong →</a></p>`;
+$('#cards').addEventListener('click',e=>{const h=e.target.closest('.pkh');if(h){const o=h.getAttribute('aria-expanded')!=='true';h.setAttribute('aria-expanded',o);document.getElementById(h.getAttribute('aria-controls')).hidden=!o;return}
+  const b=e.target.closest('.lr-book');if(b&&!window.ameliaShortcodeData){document.getElementById('tempah').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
 
 
 }
