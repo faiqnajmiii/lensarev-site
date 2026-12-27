@@ -107,7 +107,17 @@ header.solid{background:rgba(10,10,11,.88);backdrop-filter:blur(10px);border-bot
 @keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 /* approach */
 .appr .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:64px;align-items:center}
-.appr img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.aps{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:#111}
+.aps img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.07);transition:opacity 1.1s ease,transform 6.5s ease-out}
+.aps img.on{opacity:1;transform:scale(1)}
+.aps::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}
+.apc{position:absolute;left:18px;right:18px;bottom:30px;z-index:2;display:flex;justify-content:space-between;align-items:baseline;font-size:11px;letter-spacing:.18em;color:#d7d5d0}
+.apc .apn b{color:#fff;font-weight:400}
+.apd{position:absolute;left:18px;right:18px;bottom:14px;z-index:2;display:flex;gap:6px}
+.apd button{all:unset;cursor:pointer;flex:1;height:3px;background:rgba(255,255,255,.28);position:relative;padding:8px 0;background-clip:content-box}
+.apd button[aria-selected=true]{background-color:var(--red)}
+.apd button:focus-visible{outline:2px solid var(--red2)}
+@media(prefers-reduced-motion:reduce){.aps img{transition:opacity .3s;transform:none}}
 .appr .big{font-size:clamp(30px,3.6vw,54px);line-height:1.12;margin:0}
 .usp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
 .usp h3{font-size:20px;font-weight:900;text-transform:uppercase}
@@ -470,7 +480,16 @@ html{margin-top:0!important}
 </dialog>
 <section class="appr" aria-labelledby="appr-h">
   <div class="wrap">
-    <img src="<?php echo esc_url($lr_base); ?>img/rayagh-flare.jpg" alt="Wanita berbaju kurung berdiri tepi tasik waktu senja" loading="lazy">
+    <div class="aps" id="aps" aria-roledescription="carousel" aria-label="Gambar pilihan">
+      <img src="<?php echo esc_url($lr_base); ?>img/rayagh-flare.jpg" alt="Wanita berbaju kurung berdiri tepi tasik waktu senja" data-cap="Raya · golden hour" class="on" loading="lazy">
+      <img src="<?php echo esc_url($lr_base); ?>img/khai-hutan.jpg" alt="Pengantin berpimpin tangan di taman hijau" data-cap="Wedding · outdoor" loading="lazy">
+      <img src="<?php echo esc_url($lr_base); ?>img/convo-topi.jpg" alt="Graduan sorok senyum di sebalik topi konvo" data-cap="Pre-convo" loading="lazy">
+      <img src="<?php echo esc_url($lr_base); ?>img/carsmix-neon.jpg" alt="Kereta biru dengan lampu neon di event kereta" data-cap="Event kereta" loading="lazy">
+      <img src="<?php echo esc_url($lr_base); ?>img/wedding-angkat.jpg" alt="Pengantin lelaki mengangkat pengantin perempuan" data-cap="Wedding · candid" loading="lazy">
+      <img src="<?php echo esc_url($lr_base); ?>img/sagameet-garang.jpg" alt="Proton Saga pink dengan bonet hitam" data-cap="Car meet" loading="lazy">
+      <div class="apc"><span class="mo" id="apcap">Raya · golden hour</span><span class="mo apn"><b id="apno">01</b> / 06</span></div>
+      <div class="apd" role="tablist"><button type="button" role="tab" aria-label="Gambar 1" aria-selected="true"></button><button type="button" role="tab" aria-label="Gambar 2"></button><button type="button" role="tab" aria-label="Gambar 3"></button><button type="button" role="tab" aria-label="Gambar 4"></button><button type="button" role="tab" aria-label="Gambar 5"></button><button type="button" role="tab" aria-label="Gambar 6"></button></div>
+    </div>
     <div>
       <p class="kick" id="appr-h">Pendekatan kami</p>
       <p class="se big">Kami tak kejar pose yang sempurna. Kami tunggu detik yang jujur — dan simpan ia selamanya.</p>
@@ -671,6 +690,16 @@ $('#cards').addEventListener('click',e=>{const h=e.target.closest('.pkh');if(h){
   const b=e.target.closest('.lr-book');if(b&&!window.ameliaShortcodeData){document.getElementById('tempah').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
 
 
+/* approach slideshow */
+(()=>{const box=document.getElementById('aps');if(!box)return;const im=[...box.querySelectorAll('img')],db=[...box.querySelectorAll('.apd button')];let k=0,t;
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+im.slice(1).forEach(x=>x.loading='eager');
+const show=n=>{k=(n+im.length)%im.length;im.forEach((x,j)=>x.classList.toggle('on',j===k));db.forEach((x,j)=>x.setAttribute('aria-selected',j===k));
+  document.getElementById('apcap').textContent=im[k].dataset.cap;document.getElementById('apno').textContent=String(k+1).padStart(2,'0')};
+const run=()=>{clearInterval(t);if(!rm)t=setInterval(()=>show(k+1),4200)};
+db.forEach((x,j)=>x.addEventListener('click',()=>{show(j);run()}));
+box.addEventListener('mouseenter',()=>clearInterval(t));box.addEventListener('mouseleave',run);
+new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?run():clearInterval(t))).observe(box);})();
 }
 </script>
 <script>
